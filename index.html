@@ -286,7 +286,7 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weig
 .toast{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .src a{color:var(--green);margin-right:10px;font-size:14px}
 .aimsg{display:none;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--mute);margin-bottom:16px}
-body.noai .aimsg{display:block}
+body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.macros{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.mac .h{font-size:14px}.mac .h b{font-size:17px}.ring{max-width:220px}.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -470,6 +470,7 @@ body.noai .aimsg{display:block}
 <div class="cat" id="cat" role="dialog" aria-live="polite"><div class="box"><div class="say" id="catSay"></div><svg class="kitty" id="kitty" viewBox="0 0 200 170"></svg></div></div>
 
 <script>
+if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
