@@ -450,6 +450,7 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.ai
  <section data-tab="goals">
   <h2>我的</h2>
   <div class="card" style="margin-bottom:16px"><label for="pName" style="font-weight:700">我的名字</label><input id="pName" type="text" maxlength="12" autocomplete="nickname" placeholder="首页会用这个名字跟你打招呼" style="margin-top:8px;width:100%"></div>
+  <div class="card" style="margin-bottom:16px"><label for="pCity" style="font-weight:700">我住在</label><p class="note" style="margin:4px 0 0">拍照识别和查食物时，会优先找当地的菜和超市里卖的商品。</p><input id="pCity" type="text" maxlength="30" autocomplete="address-level2" placeholder="布拉格" style="margin-top:8px;width:100%"></div>
   <div class="grid2">
    <div class="card">
     <h3 style="margin-top:0">每日目标</h3>
@@ -509,6 +510,9 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.ai
 <script>
 if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 const I18N={
+"我住在":["I live in","Bydlím v"],
+"拍照识别和查食物时，会优先找当地的菜和超市里卖的商品。":["Photo recognition and food search will favour local dishes and supermarket products.","Rozpoznávání z fotky a hledání jídel upřednostní místní jídla a zboží z obchodů."],
+"布拉格":["Prague","Praha"],
 "食记":["FoodLog","Jídelníček"],
 "我的饮食追踪":["My food tracker","Můj jídelníček"],
 "体验版":["Trial","Zkušební verze"],
@@ -1105,7 +1109,7 @@ function toast(t,undo){if($('cat')?.classList.contains('on'))return;const e=$('t
 function setStatus(t){$('status').textContent=t}
 
 
-const BODY={gSex:'sex',gAge:'age',gH:'height',gW:'weight',gBf:'bf',gTW:'tw',gTBf:'tbf',gDays:'days',gMin:'mins',gGoal:'goal',tW:'weight',tGoal:'tGoal',pName:'name'};
+const BODY={gSex:'sex',gAge:'age',gH:'height',gW:'weight',gBf:'bf',gTW:'tw',gTBf:'tbf',gDays:'days',gMin:'mins',gGoal:'goal',tW:'weight',tGoal:'tGoal',pName:'name',pCity:'city'};
 const BK=[...new Set(Object.values(BODY))];
 function pickBody(o){const r={};for(const k of BK)if(o&&o[k]!=null&&o[k]!=='')r[k]=o[k];return r}
 function fillBody(){hello();setTimeout(()=>{const ts=$('tSum');if(ts)ts.textContent=`体重 ${$('tW').value} kg · ${$('tGoal').value} · 备注`},0);for(const[id,k]of Object.entries(BODY)){const e=$(id),v=S.profile[k];if(e&&v!=null&&v!==''&&document.activeElement!==e)e.value=v}if($('planCard'))setGoalSeg($('gGoal').value)}
@@ -1201,8 +1205,12 @@ async function initAI(){
  try{lim=await AI.limits()}catch(e){lim={}}
  if(lim.webSearch)$('wsWrap').style.display='block';
 }
+function localCtx(){const c=String(S.profile?.city??'布拉格').trim();if(!c)return '';
+ const cz=/布拉格|捷克|布尔诺|prag|praha|czech|česk|brno|ostrava|plzeň|plzen/i.test(c);
+ return `\n\n背景：用户住在${c}${cz&&!/捷克|czech|česk/i.test(c)?'（捷克）':''}。识别、查询食物和推荐吃什么时，优先按当地常见的食物理解：当地餐厅、面包店、快餐和外卖的常见做法与份量`+(cz?`（例如 svíčková、guláš、knedlíky、smažený sýr、řízek、chlebíčky、kolache、trdelník、párek v rohlíku）`:'')+`，以及当地超市卖的包装食品`+(cz?`（Albert、Lidl、Billa、Kaufland、Penny、Tesco、Globus、Rohlik.cz 等；包装上的捷克语、德语要能看懂，营养表一般按每 100 g 标注）`:'')+`。联网搜索时先查当地网站`+(cz?`（如 kaloricketabulky.cz、超市官网、rohlik.cz）`:'')+`，查不到再查别的。推荐菜谱和食材时，尽量用在当地容易买到的东西。`}
 async function askJSON(prompt,opts={}){
  if(!AI)throw{message:'AI 不可用'};
+ prompt+=localCtx();
  if(LI>=0)prompt+=`\n\n重要：所有给用户看的文字（食物名称、份量描述、说明、建议、步骤、提示等）都必须用${LANG==='en'?'English':'Czech (čeština)'}写；JSON 键名和数字保持不变。`;
  try{return await AI.json(prompt,opts)}
  catch(e){if(e?.code==='not_granted'){document.body.classList.add('noai')}
