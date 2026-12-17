@@ -309,7 +309,7 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weig
 .toast{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .src a{color:var(--green);margin-right:10px;font-size:14px}
 .aimsg{display:none;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--mute);margin-bottom:16px}
-body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.aimsg .ai-in{display:none}body.signedin .aimsg .ai-in{display:inline}body.signedin .aimsg .ai-out{display:none}.aimsg .ai-pub{display:none}body.pubview .aimsg .ai-pub{display:inline}body.pubview .aimsg .ai-out{display:none}
+body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .ai-in{display:inline}body.signedin .aimsg .ai-out{display:none}.aimsg .ai-pub{display:none}body.pubview .aimsg .ai-pub{display:inline}body.pubview .aimsg .ai-out{display:none}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.macros{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.mac .h{font-size:14px}.mac .h b{font-size:17px}.ring{max-width:220px}.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -353,7 +353,7 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.ai
  <a href="#today" data-t="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#log" data-t="log"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>记录</span></a><a href="#cook" data-t="cook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/></svg><span>做菜</span></a><a href="#train" data-t="train"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg><span>运动</span></a><a href="#goals" data-t="goals"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>我的</span></a>
 </div></nav>
 <main class="wrap">
- <div class="aimsg"><span class="ai-out">现在没有登录，记录只保存在这台手机的浏览器里。拍照识别、AI 记录这些功能需要登录 claude.ai 后才能用，手动记录随时都能用。<br><a href="https://claude.ai/login?returnTo=%2Fartifact%2F5VZtDuZRiCh4Y5qAY7Da9f" target="_blank" rel="noopener" style="font-weight:700;color:var(--red)">去 claude.ai 登录</a>，登录好以后回到这个链接刷新一下。</span><span class="ai-pub">通过公开链接打开时，AI 功能（拍照识别、AI 记录、做菜推荐、运动补给的方案）用不了，其他功能都能正常用：手动记录、喝水、增肌减脂计划、备份码。</span><span class="ai-in">已经登录了，但在这种打开方式下 AI 功能用不了。请在 Claude App 里，或者电脑浏览器里打开这个链接试试；手动记录不受影响。</span><small style="display:block;opacity:.6;margin-top:4px">检测码 <span id="aiDiag"></span></small></div>
+ <div class="aimsg"><b style="color:var(--ink)">AI 功能是付费功能，暂时不开放。</b><br>拍照识别、AI 记录、做菜推荐、运动补给方案、AI 菜单和饮食点评暂时用不了。其他功能都能免费用：扫条码、超市商品库、手动记录、喝水、增肌减脂计划和备份码。<small style="display:block;opacity:.6;margin-top:4px">检测码 <span id="aiDiag"></span></small></div>
 
  <section data-tab="today">
   <div class="grid2">
@@ -527,6 +527,12 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.ai
 <script>
 if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 const I18N={
+"功能是付费功能，暂时不开放。":["features are paid and not available yet.","funkce jsou placené a zatím nejsou dostupné."],
+"拍照识别、":["Photo recognition,","Rozpoznání z fotky,"],
+"记录、做菜推荐、运动补给方案、":["logging, recipe ideas, post-workout plans,","zápis, návrhy receptů, plán po tréninku,"],
+"菜单和饮食点评暂时用不了。其他功能都能免费用：扫条码、超市商品库、手动记录、喝水、增肌减脂计划和备份码。":["menus and daily reviews are not available for now. Everything else is free: barcode scanning, supermarket products, manual logging, water, the body-goal plan and backup codes.","jídelníčky a hodnocení dne zatím nefungují. Vše ostatní je zdarma: skenování kódů, zboží ze supermarketů, ruční zápis, pití, plán postavy a záložní kód."],
+"是付费功能，暂时不开放":["is a paid feature, not available yet","je placená funkce, zatím není dostupná"],
+"是付费功能，暂时不开放，请手动填写。":["is a paid feature, not available yet. Please fill it in by hand.","je placená funkce, zatím není dostupná. Vyplň to prosím ručně."],
 "搜商品或品牌":["Product or brand","Zboží nebo značka"],
 "扫条码":["Scan barcode","Skenovat kód"],
 "正在识别条码…":["Reading the barcode…","Čtu čárový kód…"],
@@ -1258,7 +1264,7 @@ function localCtx(){const c=String(S.profile?.city??'布拉格').trim();if(!c)re
  const cz=/布拉格|捷克|布尔诺|prag|praha|czech|česk|brno|ostrava|plzeň|plzen/i.test(c);
  return `\n\n背景：用户住在${c}${cz&&!/捷克|czech|česk/i.test(c)?'（捷克）':''}。识别、查询食物和推荐吃什么时，优先按当地常见的食物理解：当地餐厅、面包店、快餐和外卖的常见做法与份量`+(cz?`（例如 svíčková、guláš、knedlíky、smažený sýr、řízek、chlebíčky、kolache、trdelník、párek v rohlíku）`:'')+`，以及当地超市卖的包装食品`+(cz?`（Albert、Lidl、Billa、Kaufland、Penny、Tesco、Globus、Rohlik.cz 等；包装上的捷克语、德语要能看懂，营养表一般按每 100 g 标注）`:'')+`。联网搜索时先查当地网站`+(cz?`（如 kaloricketabulky.cz、超市官网、rohlik.cz）`:'')+`，查不到再查别的。推荐菜谱和食材时，尽量用在当地容易买到的东西。`}
 async function askJSON(prompt,opts={}){
- if(!AI)throw{message:'AI 不可用'};
+ if(!AI)throw{message:'AI 是付费功能，暂时不开放'};
  prompt+=localCtx();
  if(LI>=0)prompt+=`\n\n重要：所有给用户看的文字（食物名称、份量描述、说明、建议、步骤、提示等）都必须用${LANG==='en'?'English':'Czech (čeština)'}写；JSON 键名和数字保持不变。`;
  try{return await AI.json(prompt,opts)}
@@ -1472,7 +1478,7 @@ $('picBtn').addEventListener('click',()=>$('pic').click());
 $('camBtn3').addEventListener('click',()=>{$('cam').value='';$('cam').click()});
 $('camBtn').addEventListener('click',()=>{$('camAny').value='';$('camAny').click()});
 const onShot=async e=>{const ok=await setPic(e.target.files?.[0]);if(!ok)return;go('log',1);
- if(AI&&lim.images){$('analyze').click()}else{$('anStatus').textContent=AI?'当前不支持识别照片，请在上面用文字描述一下。':'AI 不可用，请手动填写。'}};
+ if(AI&&lim.images){$('analyze').click()}else{$('anStatus').textContent=AI?'当前不支持识别照片，请在上面用文字描述一下。':'AI 是付费功能，暂时不开放，请手动填写。'}};
 $('cam').addEventListener('change',onShot);$('camAny').addEventListener('change',onShot);
 $('picClr').addEventListener('click',()=>{picBlob=null;$('pic').value='';$('picPrev').hidden=true;$('picClr').hidden=true});
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const m=1024,s=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};img.onerror=rej;img.src=URL.createObjectURL(file)})}
