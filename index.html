@@ -430,7 +430,6 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
  <section data-tab="goals">
   <h2>我的</h2>
   <div class="card" style="margin-bottom:16px"><label for="pName" style="font-weight:700">我的名字</label><input id="pName" type="text" maxlength="12" autocomplete="nickname" placeholder="首页会用这个名字跟你打招呼" style="margin-top:8px;width:100%"></div>
-  <div class="card" id="aiCodeCard" hidden style="margin-bottom:16px"><label for="aiCode" style="font-weight:700">AI 使用码</label><p class="note" style="margin:4px 0 8px">填上管理员给你的使用码，就能用拍照识别、AI 记录和做菜推荐。</p><div class="row" style="gap:8px"><input id="aiCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="比如 7V5JDP" style="flex:1;min-width:0"><button id="aiCodeSave" class="red">保存</button></div><p class="note" id="aiCodeMsg" style="margin:6px 0 0" aria-live="polite"></p></div>
   <div class="grid2">
    <div class="card">
     <h3 style="margin-top:0">每日目标</h3>
@@ -471,7 +470,7 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
 <div class="cat" id="cat" role="dialog" aria-live="polite"><div class="box"><div class="say" id="catSay"></div><svg class="kitty" id="kitty" viewBox="0 0 200 170"></svg></div></div>
 
 <script>
-if(/^https?:$/.test(location.protocol)&&!/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(location.hostname))document.body.classList.add('standalone');
+if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -583,38 +582,7 @@ function adminPanel(){
  db.collection('blocked').onSnapshot(s=>{blk=new Set(s.docs.map(d=>d.id));draw()},()=>{});
 }
 /* ---------- AI ---------- */
-/* ---------- 独立网址的 AI：走自己的后台 /api/ai，用使用码 ---------- */
-const AIC_KEY='shiji-aicode';
-function imgToData(b){return new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();
- im.onload=()=>{const s=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
- im.onerror=()=>{URL.revokeObjectURL(u);no({message:'这张照片读不出来，换一张试试'})};im.src=u})}
-function needCode(msg){$('aiCodeMsg').textContent=msg;go('goals');setTimeout(()=>{$('aiCodeCard').scrollIntoView({block:'center',behavior:'smooth'});$('aiCode').focus()},200)}
-const remoteAI={
- async limits(){return{images:true,webSearch:true}},
- async json(prompt,opts={}){
-  const code=localStorage.getItem(AIC_KEY)||'';
-  if(!code){needCode('先填上 AI 使用码');throw{message:'先在「我的」里填 AI 使用码'}}
-  const images=[];for(const b of(opts.images||[]))images.push(typeof b==='string'?b:await imgToData(b));
-  let r,j={};
-  try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,prompt,images,webSearch:!!opts.webSearch})})}
-  catch(e){throw{message:'连不上网络，稍后再试'}}
-  try{j=await r.json()}catch(e){}
-  if(r.ok&&j&&'data'in j)return j.data;
-  if(r.status===404&&!j.error)throw{message:'这个网址没有 AI 后台，请用 Vercel 的网址打开'};
-  if(j.reason==='no_code'||j.reason==='bad_code'){needCode('使用码不对，请检查一下');throw{message:'使用码不对，请检查一下'}}
-  if(j.reason==='off'){needCode('这个使用码已经被关闭');throw{message:'这个使用码已经被关闭'}}
-  if(j.reason==='daily')throw{message:'今天的 AI 次数用完了，明天再来'};
-  throw{message:j.error||'AI 请求失败'};
- }
-};
-function initCodeCard(){
- $('aiCodeCard').hidden=false;$('aiCode').value=localStorage.getItem(AIC_KEY)||'';
- $('aiCodeMsg').textContent=$('aiCode').value?'已填好使用码，可以使用 AI':'还没填使用码，AI 功能用不了';
- $('aiCodeSave').addEventListener('click',()=>{const v=$('aiCode').value.trim();if(v)localStorage.setItem(AIC_KEY,v);else localStorage.removeItem(AIC_KEY);
-  $('aiCodeMsg').textContent=v?'已保存，可以使用 AI':'已清空使用码';toast(v?'已保存，可以使用 AI':'已清空使用码')});
-}
 async function initAI(){
- if(document.body.classList.contains('standalone')&&!window.claude?.use){AI=remoteAI;lim=await AI.limits();$('wsWrap').style.display='block';initCodeCard();return}
  if(!window.claude?.use){document.body.classList.add('noai');return}
  try{AI=await claude.use('sample')}catch(e){AI=null}
  if(!AI){document.body.classList.add('noai');return}

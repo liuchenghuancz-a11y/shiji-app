@@ -1,6 +1,0 @@
-{
-  "functions": {
-    "api/ai.js": { "maxDuration": 90 },
-    "api/admin.js": { "maxDuration": 10 }
-  }
-}

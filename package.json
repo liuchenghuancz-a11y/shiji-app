@@ -1,8 +1,0 @@
-{
-  "name": "shiji-app",
-  "private": true,
-  "type": "module",
-  "dependencies": {
-    "@anthropic-ai/sdk": "^1.22.0"
-  }
-}
