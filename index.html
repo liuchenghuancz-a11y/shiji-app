@@ -34,10 +34,10 @@ button:disabled{opacity:.5;cursor:default}
 .band[data-pat=glow]{background-image:radial-gradient(circle at 80% 10%,rgba(255,255,255,.28),transparent 55%),linear-gradient(180deg,transparent,rgba(0,0,0,.18))}
 .band[data-pat=paws]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Cellipse cx='18' cy='24' rx='6.5' ry='5.5'/%3E%3Ccircle cx='10.5' cy='15.5' r='2.8'/%3E%3Ccircle cx='15.5' cy='11.5' r='2.8'/%3E%3Ccircle cx='21' cy='11.5' r='2.8'/%3E%3Ccircle cx='26' cy='15.5' r='2.8'/%3E%3Cellipse cx='54' cy='60' rx='6.5' ry='5.5'/%3E%3Ccircle cx='46.5' cy='51.5' r='2.8'/%3E%3Ccircle cx='51.5' cy='47.5' r='2.8'/%3E%3Ccircle cx='57' cy='47.5' r='2.8'/%3E%3Ccircle cx='62' cy='51.5' r='2.8'/%3E%3C/g%3E%3C/svg%3E")}
 .band[data-pat=grid]{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px}
-.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
+.top{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
 .top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:900;margin:0;letter-spacing:.02em}
 .top .sp{flex:1}
-.hello{min-width:0;flex:1 1 100%}.hello h1{overflow-wrap:anywhere}#cheer{margin:6px 0 0;font-size:15px;opacity:.92;cursor:pointer;min-height:22px}
+.hello{min-width:0;flex:1 1 100%;padding-right:104px}.langsel{position:absolute;top:18px;right:0;width:auto;min-height:40px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:700;color-scheme:dark;z-index:2}.hello h1{overflow-wrap:anywhere}#cheer{margin:6px 0 0;font-size:15px;opacity:.92;cursor:pointer;min-height:22px}
 .dn{display:flex;align-items:center;gap:6px}
 .dn button{background:rgba(255,255,255,.18);color:#fff;min-width:44px;padding:8px}
 .dn input{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);width:auto;color-scheme:dark}
@@ -259,7 +259,26 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weig
 .ed td.num input{width:76px}
 .mem{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}.mem:first-child{border-top:0}.mem .who{flex:1;min-width:0}.mem .who b{display:block;overflow-wrap:anywhere}.mem .who small{color:var(--mut,#777)}.mem.off .who{opacity:.55}.mem button{min-height:44px;flex:none}
 [hidden]{display:none!important}
+#loginWall{position:fixed;inset:0;z-index:2000;background:var(--bg,#fff);display:grid;place-items:center;padding:24px;text-align:center;line-height:1.6}#loginWall>div{max-width:380px}.lbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:99px;background:var(--red);color:#fff;font-weight:800;text-decoration:none}
 #blockedWall{position:fixed;inset:0;z-index:2000;background:var(--bg,#fff);display:grid;place-items:center;padding:24px;text-align:center}
+#tour{position:fixed;inset:0;z-index:1500}
+#tour .hole{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(20,12,8,.62);transition:all .3s ease;pointer-events:none}
+#tour .hole.none{box-shadow:0 0 0 9999px rgba(20,12,8,.62);width:0;height:0;left:50%;top:40%}
+#tour .tc{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:20px;padding:18px 18px 14px;box-shadow:0 12px 40px rgba(0,0,0,.3);transition:top .3s ease}
+#tour .tc h3{margin:0 0 6px;font-size:19px}#tour .tc p{margin:0;font-size:15px;line-height:1.6}
+#tour .tc .tf{display:flex;align-items:center;gap:10px;margin-top:14px}#tour .tc .tf small{flex:1;color:var(--mute)}
+#tour .tc button{min-height:44px}
+@media(prefers-reduced-motion:reduce){#tour .hole,#tour .tc{transition:none}}
+.seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--line);padding:4px;border-radius:14px}
+.seg3 button{background:transparent;color:var(--ink);min-height:44px;border-radius:10px;font-weight:700}
+.seg3 button[aria-checked=true]{background:var(--card);color:var(--red);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#planCard[data-g=keep] .kp{display:none}
+.gplan{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.gplan .pbig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gplan .pbig div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px}
+.gplan .pbig b{display:block;font-size:22px;line-height:1.2}.gplan .pbig small{color:var(--mute)}
+.gplan h4{margin:16px 0 6px;font-size:16px}.gplan ul{margin:0;padding-left:20px;line-height:1.7}
+.gplan .warn{background:color-mix(in srgb,var(--yolk,#f2b705) 18%,transparent);border-radius:12px;padding:10px 12px;margin-top:10px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
 .recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
 .rc h4{font-size:21px;margin:0 0 4px}
@@ -286,15 +305,16 @@ label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weig
 .toast{display:flex;align-items:center;gap:4px;white-space:nowrap}
 .src a{color:var(--green);margin-right:10px;font-size:14px}
 .aimsg{display:none;background:var(--card);border:1px dashed var(--line);border-radius:12px;padding:12px 16px;color:var(--mute);margin-bottom:16px}
-body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
+body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}.aimsg .ai-in{display:none}body.signedin .aimsg .ai-in{display:inline}body.signedin .aimsg .ai-out{display:none}.aimsg .ai-pub{display:none}body.pubview .aimsg .ai-pub{display:inline}body.pubview .aimsg .ai-out{display:none}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.macros{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.mac .h{font-size:14px}.mac .h b{font-size:17px}.ring{max-width:220px}.grid2{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
+<div id="loginWall" class="wall" hidden><div><h2>请先登录</h2><p>体验版需要登录 claude.ai 才能使用。登录后，你的饮食记录会保存在你的账号里，换手机、关掉页面都不会丢，AI 识别也能用。</p><p><a class="lbtn" href="https://claude.ai/login" target="_blank" rel="noopener">去登录</a></p><p class="note">登录好以后回到这个链接，刷新一下就可以了。</p></div></div>
 <div id="blockedWall" hidden><div><h2>已暂停使用</h2><p>这个应用的主人暂时关闭了你的使用权限。</p></div></div>
 <div class="band">
  <div class="wrap">
-  <div class="top">
+  <div class="top"><select id="langSel" class="langsel" aria-label="语言"><option value="zh">中文</option><option value="en">English</option><option value="cs">Čeština</option></select>
    <div class="hello"><h1 id="hi">你好</h1><p id="cheer" role="button" tabindex="0" aria-label="换一句鼓励"></p></div><div class="sp"></div>
    <div class="dn"><button id="prev" aria-label="前一天">‹</button><input type="date" id="date" aria-label="日期"><button id="next" aria-label="后一天">›</button><button id="today" class="sm">今天</button></div>
   </div>
@@ -329,7 +349,7 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
  <a href="#today" data-t="today"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>今日</span></a><a href="#log" data-t="log"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg><span>记录</span></a><a href="#cook" data-t="cook"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11h16v3a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6z"/><path d="M2 11h20M9 4c0 1.5 1 1.5 1 3M13 4c0 1.5 1 1.5 1 3"/></svg><span>做菜</span></a><a href="#train" data-t="train"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7v10M18 7v10M3 9.5v5M21 9.5v5M6 12h12"/></svg><span>运动</span></a><a href="#goals" data-t="goals"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg><span>我的</span></a>
 </div></nav>
 <main class="wrap">
- <div class="aimsg">AI 功能需要在 claude.ai 里打开才能用，手动记录不受影响。</div>
+ <div class="aimsg"><span class="ai-out">现在没有登录，记录只保存在这台手机的浏览器里。拍照识别、AI 记录这些功能需要登录 claude.ai 后才能用，手动记录随时都能用。<br><a href="https://claude.ai/login?returnTo=%2Fartifact%2FLJoTqxZPY1BCnQm47pREgK" target="_blank" rel="noopener" style="font-weight:700;color:var(--red)">去 claude.ai 登录</a>，登录好以后回到这个链接刷新一下。</span><span class="ai-pub">通过公开链接打开时，AI 功能（拍照识别、AI 记录、做菜推荐、运动补给的方案）用不了，其他功能都能正常用：手动记录、喝水、增肌减脂计划、备份码。</span><span class="ai-in">已经登录了，但在这种打开方式下 AI 功能用不了。请在 Claude App 里，或者电脑浏览器里打开这个链接试试；手动记录不受影响。</span><small style="display:block;opacity:.6;margin-top:4px">检测码 <span id="aiDiag"></span></small></div>
 
  <section data-tab="today">
   <div class="grid2">
@@ -436,25 +456,42 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
     <div class="row" id="goalFields"></div>
     <div class="row" style="margin-top:14px"><button id="saveGoals" class="red">保存目标</button></div>
    </div>
-   <details class="card more">
-    <summary><b>帮我算目标</b>（填身高体重）</summary>
-    <div class="row">
-     <div><label for="gSex">性别</label><select id="gSex"><option value="m">男</option><option value="f">女</option></select></div>
+   <div class="card" id="planCard">
+    <h3 style="margin-top:0">制定我的计划</h3>
+    <p class="note" style="margin-top:0">告诉我你现在的情况和想达到的目标，我帮你算每天吃多少、大概多久能达到。</p>
+    <div class="seg3" role="radiogroup" aria-label="我的目标" id="goalSeg"><button type="button" data-g="bulk" role="radio">增肌</button><button type="button" data-g="cut" role="radio">减脂</button><button type="button" data-g="keep" role="radio">保持</button></div>
+    <select id="gGoal" hidden><option value="bulk">增肌</option><option value="cut">减脂</option><option value="keep">保持</option></select>
+    <div class="row" style="margin-top:12px">
+     <div><label for="gSex">性别</label><select id="gSex"><option value="m">男性</option><option value="f">女性</option></select></div>
      <div><label for="gAge">年龄</label><input id="gAge" type="number" inputmode="numeric" value="28"></div>
     </div>
     <div class="row" style="margin-top:10px">
      <div><label for="gH">身高 cm</label><input id="gH" type="number" inputmode="decimal" value="170"></div>
-     <div><label for="gW">体重 kg</label><input id="gW" type="number" inputmode="decimal" value="65"></div>
+     <div><label for="gW">现在体重 kg</label><input id="gW" type="number" inputmode="decimal" value="65"></div>
     </div>
     <div class="row" style="margin-top:10px">
-     <div><label for="gAct">活动量</label><select id="gAct"><option value="1.2">久坐</option><option value="1.375" selected>每周运动 1-3 次</option><option value="1.55">每周运动 3-5 次</option><option value="1.725">每天运动</option></select></div>
-     <div><label for="gAim">目标</label><select id="gAim"><option value="-400">减脂</option><option value="0" selected>保持</option><option value="300">增肌</option></select></div>
+     <div><label for="gBf">现在体脂率 %</label><input id="gBf" type="number" inputmode="decimal" placeholder="不知道可以不填"></div>
+     <div class="kp"><label for="gTW">目标体重 kg</label><input id="gTW" type="number" inputmode="decimal" placeholder="例如 72"></div>
     </div>
-    <div class="row" style="margin-top:14px"><button id="calc" class="ghost">计算并填入</button></div>
-    <p class="note" id="calcOut"></p>
-   </details>
+    <div class="row kp" style="margin-top:10px">
+     <div><label for="gTBf">目标体脂率 %</label><input id="gTBf" type="number" inputmode="decimal" placeholder="可不填"></div>
+     <div></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+     <div><label for="gDays">每周练几次</label><select id="gDays"><option value="0">不练</option><option value="1">1 次</option><option value="2">2 次</option><option value="3" selected>3 次</option><option value="4">4 次</option><option value="5">5 次</option><option value="6">6 次</option><option value="7">7 次</option></select></div>
+     <div><label for="gMin">每次多久</label><select id="gMin"><option value="30">30 分钟</option><option value="45">45 分钟</option><option value="60" selected>1 小时</option><option value="90">1.5 小时</option><option value="120">2 小时</option></select></div>
+    </div>
+    <div class="row" style="margin-top:14px"><button id="calc" class="red">生成我的计划</button></div>
+    <div id="planOut"></div>
+   </div>
   </div>
  <div class="card" style="margin-top:20px" id="adminCard" hidden><h3 style="margin-top:0">朋友使用情况</h3><p class="note" style="margin-top:0">只有你能看到这里。关掉某个人后，他打开就只会看到「已暂停使用」。</p><div id="memList"></div></div>
+ <div class="card" id="bkCard" style="margin-top:20px"><h3 style="margin-top:0">我的备份码</h3><p class="note" style="margin-top:0">没登录时，记录只存在这台手机的浏览器里。生成备份码并保存好（发给自己、存到备忘录都行），换手机或清了浏览器以后，粘贴回来就能恢复全部记录。</p>
+  <div class="row"><button id="bkMake" class="red">生成备份码</button></div>
+  <textarea id="bkCode" rows="3" readonly hidden style="margin-top:12px;width:100%;font-family:ui-monospace,monospace;font-size:12px"></textarea>
+  <div class="row" id="bkCopyRow" hidden style="margin-top:8px"><button id="bkCopy" class="ghost">复制备份码</button></div>
+  <details class="more" style="margin-top:14px"><summary>用备份码恢复</summary><label for="bkIn" style="margin-top:10px">粘贴备份码</label><textarea id="bkIn" rows="3" style="width:100%;font-family:ui-monospace,monospace;font-size:12px"></textarea><div class="row" style="margin-top:8px"><button id="bkLoad" class="ghost">恢复记录</button></div></details></div>
+ <button class="ghost" id="tourAgain" style="margin-top:20px;width:100%">重看新手教程</button>
  <details class="card more" style="margin-top:20px" id="look">
    <summary><b>换个皮肤</b></summary>
    <label>颜色</label>
@@ -471,6 +508,579 @@ body.noai .aimsg{display:block}body.standalone .aimsg{display:none!important}
 
 <script>
 if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
+const I18N={
+"食记":["FoodLog","Jídelníček"],
+"我的饮食追踪":["My food tracker","Můj jídelníček"],
+"体验版":["Trial","Zkušební verze"],
+"请先登录":["Please sign in first","Nejdřív se přihlas"],
+"体验版需要登录":["The trial needs you to sign in to","Zkušební verze vyžaduje přihlášení do"],
+"才能使用。登录后，你的饮食记录会保存在你的账号里，换手机、关掉页面都不会丢，":[". After signing in, your food log is saved to your account, so it stays even if you close the page or switch phones, and ",". Po přihlášení se tvůj jídelníček ukládá do účtu, takže nezmizí ani po zavření stránky nebo změně telefonu, a "],
+"识别也能用。":[" recognition works too."," rozpoznávání funguje taky."],
+"去登录":["Sign in","Přihlásit se"],
+"登录好以后回到这个链接，刷新一下就可以了。":["After signing in, come back to this link and refresh.","Po přihlášení se vrať na tento odkaz a obnov stránku."],
+"已暂停使用":["Access paused","Přístup pozastaven"],
+"这个应用的主人暂时关闭了你的使用权限。":["The owner of this app has paused your access.","Majitel aplikace ti dočasně vypnul přístup."],
+"你好":["Hello","Ahoj"],
+"换一句鼓励":["Another cheer","Další povzbuzení"],
+"前一天":["Previous day","Předchozí den"],
+"日期":["Date","Datum"],
+"后一天":["Next day","Další den"],
+"今天":["Today","Dnes"],
+"摸摸小橘猫":["Pet the orange cat","Pohladit kočičku"],
+"今天已吃":["Eaten today","Dnes snědeno"],
+"目标":["Goal","Cíl"],
+"千卡":["kcal","kcal"],
+"拍照识别":["Snap a photo","Vyfotit jídlo"],
+"小猫的窝":["Cat bed","Pelíšek"],
+"矮脚猫":["Munchkin cat","Kočička"],
+"逗猫棒":["Cat toy","Hračka pro kočku"],
+"主导航":["Main navigation","Hlavní navigace"],
+"今日":["Today","Dnes"],
+"记录":["Log","Zapsat"],
+"做菜":["Cook","Vaření"],
+"运动":["Workout","Sport"],
+"我的":["Me","Já"],
+"功能需要在":["features need to be opened in","funkce fungují jen v"],
+"里打开才能用，手动记录不受影响。":["; manual logging still works.","; ruční zápis funguje i tak."],
+"今天吃了什么":["What I ate today","Co jsem dnes snědl(a)"],
+"喝水":["Water","Pití"],
+"加一杯水":["Add a glass","Přidat sklenici"],
+"让":["Let","Ať"],
+"点评这一天":["review today","zhodnotí dnešek"],
+"常吃的，点一下再记":["Frequent foods, tap to log again","Častá jídla, klepni a zapiš znovu"],
+"记录过的食物会出现在这里。":["Foods you log will show up here.","Zapsaná jídla se objeví tady."],
+"最近":["Last","Posledních"],
+"天热量":["days of calories","dní kalorií"],
+"记录方式":["How to log","Způsob zápisu"],
+"记一餐":["Log a meal","Zapsat jídlo"],
+"查食物":["Look up food","Najít potravinu"],
+"餐次":["Meal","Jídlo"],
+"早餐":["Breakfast","Snídaně"],
+"上午加餐":["Morning snack","Dopolední svačina"],
+"午餐":["Lunch","Oběd"],
+"下午加餐":["Afternoon snack","Odpolední svačina"],
+"晚餐":["Dinner","Večeře"],
+"夜宵":["Late snack","Pozdní svačina"],
+"加餐":["Snack","Svačina"],
+"吃了什么":["What did you eat","Co jsi snědl(a)"],
+"例如：一碗米饭，番茄炒蛋（两个鸡蛋），一杯无糖豆浆":["e.g. a bowl of rice, tomato scrambled eggs (2 eggs), a glass of unsweetened soy milk","např. miska rýže, míchaná vejce s rajčaty (2 vejce), sklenice neslazeného sójového mléka"],
+"语音输入":["Voice input","Hlasový vstup"],
+"拍照":["Camera","Foto"],
+"相册":["Gallery","Galerie"],
+"食物照片预览":["Food photo preview","Náhled fotky jídla"],
+"移除照片":["Remove photo","Odebrat fotku"],
+"识别营养":["analyze nutrition","rozpoznat živiny"],
+"手动填写":["Enter manually","Zadat ručně"],
+"想查什么食物？":["What food do you want to look up?","Jakou potravinu hledáš?"],
+"食物名":["Food name","Název potraviny"],
+"查询":["Search","Hledat"],
+"联网搜索（查品牌包装食品时更准，稍慢）":["Web search (more accurate for branded packaged food, a bit slower)","Hledat na webu (přesnější u balených značkových potravin, trochu pomalejší)"],
+"手边有这些，能做什么？":["What can I cook with these?","Co uvařit z toho, co mám?"],
+"输入食材，回车添加，可用逗号一次加多个":["Type an ingredient and press Enter; separate several with commas","Napiš surovinu a stiskni Enter; víc oddělíš čárkou"],
+"食材":["Ingredients","Suroviny"],
+"添加":["Add","Přidat"],
+"说食材":["Say ingredients","Říct suroviny"],
+"均衡营养":["Balanced","Vyvážené"],
+"高蛋白":["High protein","Vysoký protein"],
+"减脂低卡":["Low calorie","Nízkokalorické"],
+"增肌":["Build muscle","Nabírání"],
+"控糖低碳水":["Low carb","Málo sacharidů"],
+"时间":["Time","Čas"],
+"分钟内":["min or less","min a méně"],
+"小时内":["h or less","h a méně"],
+"更多偏好":["More preferences","Další preference"],
+"人数":["Servings","Porce"],
+"口味":["Taste","Chuť"],
+"忌口":["avoid","nejím"],
+"例如：微辣，不吃香菜":["e.g. mildly spicy, no cilantro","např. mírně pálivé, bez koriandru"],
+"结合今天还差的热量和蛋白质":["Consider the calories and protein I still need today","Zohlednit kalorie a bílkoviny, které mi dnes chybí"],
+"推荐菜谱":["Suggest recipes","Navrhnout recepty"],
+"练完该补什么？":["What to eat after training?","Co sníst po tréninku?"],
+"做了什么":["What did you do","Co jsi dělal(a)"],
+"例如：力量训练练腿，深蹲":["e.g. leg day, squats","např. nohy, dřepy"],
+"组":["sets","sérií"],
+"硬拉":["deadlifts","mrtvý tah"],
+"组；最后跑步机":["sets; then treadmill","sérií; pak běžecký pás"],
+"分钟。也可以是游泳、打篮球、骑车…":["min. Swimming, basketball, cycling also work…","min. Může být i plavání, basketbal, kolo…"],
+"说一下练了什么":["Say what you did","Řekni, co jsi cvičil(a)"],
+"时长（小时）":["Duration (h)","Délka (h)"],
+"分钟":["min","min"],
+"强度":["Intensity","Intenzita"],
+"轻松":["Easy","Lehká"],
+"中等":["Moderate","Střední"],
+"高强度":["Hard","Vysoká"],
+"力竭":["To failure","Do vyčerpání"],
+"比赛":["Competition","Závod"],
+"体重、目标和备注":["Weight, goal and notes","Váha, cíl a poznámky"],
+"体重":["Weight","Váha"],
+"训练目标":["Training goal","Cíl tréninku"],
+"减脂":["Lose fat","Hubnutí"],
+"保持":["Maintain","Udržení"],
+"健康":["Health","Zdraví"],
+"提高耐力":["Endurance","Vytrvalost"],
+"备注（可选）":["Notes (optional)","Poznámka (nepovinné)"],
+"例如：空腹练的，练前吃了香蕉":["e.g. trained fasted, ate a banana before","např. na lačno, před tréninkem banán"],
+"算一下补给方案":["Get a recovery plan","Spočítat doplnění"],
+"今天的运动":["Today's workouts","Dnešní sport"],
+"还没有记录运动。":["No workouts logged yet.","Zatím žádný sport."],
+"我的名字":["My name","Moje jméno"],
+"首页会用这个名字跟你打招呼":["The home screen will greet you by this name","Úvodní stránka tě pozdraví tímto jménem"],
+"每日目标":["Daily goals","Denní cíle"],
+"保存目标":["Save goals","Uložit cíle"],
+"制定我的计划":["Make my plan","Vytvořit můj plán"],
+"告诉我你现在的情况和想达到的目标，我帮你算每天吃多少、大概多久能达到。":["Tell me where you are now and where you want to be. I'll work out how much to eat each day and roughly how long it will take.","Řekni mi, kde jsi teď a kam se chceš dostat. Spočítám, kolik jíst denně a jak dlouho to zhruba potrvá."],
+"我的目标":["My goal","Můj cíl"],
+"性别":["Sex","Pohlaví"],
+"男性":["Male","Muž"],
+"女性":["Female","Žena"],
+"年龄":["Age","Věk"],
+"身高":["Height","Výška"],
+"现在体重":["Current weight","Současná váha"],
+"现在体脂率":["Current body fat","Současný tuk"],
+"不知道可以不填":["Leave empty if unsure","Nevíš? Nech prázdné"],
+"目标体重":["Target weight","Cílová váha"],
+"例如":["e.g.","např."],
+"目标体脂率":["Target body fat","Cílový tuk"],
+"可不填":["Optional","Nepovinné"],
+"每周练几次":["Workouts per week","Tréninků týdně"],
+"不练":["None","Žádný"],
+"次":["×","×"],
+"每次多久":["Length each","Délka tréninku"],
+"小时":["h","h"],
+"生成我的计划":["Make my plan","Vytvořit plán"],
+"朋友使用情况":["Friends using the app","Kdo aplikaci používá"],
+"只有你能看到这里。关掉某个人后，他打开就只会看到「已暂停使用」。":["Only you can see this. If you turn someone off, they will only see “Access paused”.","Vidíš to jen ty. Když někoho vypneš, uvidí jen „Přístup pozastaven“."],
+"重看新手教程":["Replay the tutorial","Znovu ukázat průvodce"],
+"换个皮肤":["Change theme","Změnit vzhled"],
+"颜色":["Color","Barva"],
+"自定义颜色":["Custom color","Vlastní barva"],
+"背景花纹":["Background pattern","Vzor pozadí"],
+"蛋白质":["Protein","Bílkoviny"],
+"碳水":["Carbs","Sacharidy"],
+"脂肪":["Fat","Tuky"],
+"膳食纤维":["Fiber","Vláknina"],
+"糖":["Sugar","Cukr"],
+"盐":["Salt","Sůl"],
+"撤销":["Undo","Zpět"],
+"备注":["Notes","Poznámky"],
+"今天也要好好吃饭，继续加油！":["Eat well today too. Keep going!","I dnes se dobře najez. Jen tak dál!"],
+"每一口都算数，你做得很好。":["Every bite counts. You're doing great.","Každé sousto se počítá. Jde ti to skvěle."],
+"蛋白质吃够，力气就够。":["Enough protein, enough strength.","Dost bílkovin, dost síly."],
+"慢慢来，坚持就是最厉害的。":["Take it slow. Sticking with it is what counts.","Pomalu. Vytrvalost je to nejdůležitější."],
+"多喝水，小橘猫也在陪你。":["Drink water, the little cat is with you.","Pij vodu, kočička je s tebou."],
+"今天比昨天更好一点点就够了。":["A little better than yesterday is enough.","Stačí být o kousek lepší než včera."],
+"身体会记住你的每一份努力。":["Your body remembers every bit of effort.","Tělo si pamatuje každou snahu."],
+"别忘了吃蔬菜，加油冲！":["Don't forget your veggies. Go for it!","Nezapomeň na zeleninu. Do toho!"],
+"练得辛苦，吃得也要认真。":["You train hard, so eat with care too.","Trénuješ tvrdě, tak jez poctivě."],
+"稳稳地，离目标又近一步。":["Steady, one step closer to the goal.","Klidně a jistě, zase o krok blíž."],
+"晚安":["Good night","Dobrou noc"],
+"早安":["Good morning","Dobré ráno"],
+"中午好":["Good afternoon","Dobré poledne"],
+"下午好":["Good afternoon","Dobré odpoledne"],
+"晚上好":["Good evening","Dobrý večer"],
+"，":[", ",", "],
+"早点休息，明天继续努力。":["Rest early, keep going tomorrow.","Jdi brzy spát, zítra pokračujeme."],
+"的":["'s","–"],
+"保存失败：":["Save failed: ","Uložení selhalo: "],
+"存储已满":["storage full","úložiště je plné"],
+"未知错误":["unknown error","neznámá chyba"],
+"暂时连不上云端，显示的可能不是最新数据。":["Can't reach the cloud right now; data may be out of date.","Teď se nedaří připojit ke cloudu; data nemusí být aktuální."],
+"已把本机的":["Synced","Synchronizováno"],
+"条记录同步到云端":["local entries to the cloud","místních záznamů do cloudu"],
+"云端同步出错（":["Cloud sync error (","Chyba synchronizace ("],
+"），刷新页面后再试。":["). Refresh and try again.","). Obnov stránku a zkus to znovu."],
+"还没有朋友用过。把链接发给他们，他们打开后会出现在这里。":["No friends have used it yet. Send them the link; they'll show up here once they open it.","Zatím ji nikdo nepoužil. Pošli přátelům odkaz; po otevření se tu objeví."],
+"加载中…":["Loading…","Načítám…"],
+"朋友":["Friend","Kamarád"],
+"（":[" ("," ("],
+"）":[")",")"],
+"已关闭":["Turned off","Vypnuto"],
+"最近使用":["Last used","Naposledy"],
+"月":["/","."],
+"日":["",". "],
+"未知":["unknown","neznámo"],
+"恢复":["Restore","Obnovit"],
+"关闭":["Turn off","Vypnout"],
+"已恢复他的使用":["Access restored","Přístup obnoven"],
+"已关闭，他现在打不开了":["Turned off; they can't open it now","Vypnuto; teď ji neotevře"],
+"操作失败：":["Failed: ","Nepovedlo se: "],
+"读取失败（":["Failed to load (","Načtení selhalo ("],
+"不可用":["unavailable","nedostupné"],
+"请求太频繁了，稍等一会儿再试":["Too many requests, try again in a moment","Příliš mnoho požadavků, zkus to za chvíli"],
+"请求失败":["Request failed","Požadavek selhal"],
+"小橘猫":["Little cat","Kočička"],
+"第一段完成！":["First quarter done!","První čtvrtina hotová!"],
+"小橘猫给你点了个赞，继续好好吃饭":["The little cat gives you a thumbs-up. Keep eating well","Kočička ti dává palec nahoru. Jez dál dobře"],
+"一半啦！":["Halfway!","Polovina!"],
+"奖励一条小鱼干，营养要跟上哦":["Here's a fishy treat. Keep the nutrition up","Odměna: rybička. Hlídej si živiny"],
+"第三段完成！":["Third quarter done!","Třetí čtvrtina hotová!"],
+"就差最后一段，小橘猫在终点等你":["Just one more. The cat is waiting at the finish","Už jen poslední. Kočička čeká v cíli"],
+"今天的目标完成！":["Today's goal reached!","Dnešní cíl splněn!"],
+"满分！小橘猫为你撒花，注意别吃超啦":["Perfect! The cat throws confetti. Careful not to overeat","Skvělé! Kočička hází konfety. Pozor, ať to nepřeženeš"],
+"段":["quarter","čtvrtina"],
+"番茄红":["Tomato","Rajče"],
+"橘子橙":["Orange","Pomeranč"],
+"抹茶绿":["Matcha","Matcha"],
+"薄荷青":["Mint","Máta"],
+"海盐蓝":["Sea blue","Mořská modř"],
+"樱花粉":["Sakura","Sakura"],
+"葡萄紫":["Grape","Hrozen"],
+"奶茶棕":["Milk tea","Mléčný čaj"],
+"夜空灰":["Night","Noc"],
+"纯色":["Solid","Jednobarevné"],
+"圆点":["Dots","Puntíky"],
+"条纹":["Stripes","Proužky"],
+"猫爪印":["Paws","Tlapky"],
+"格子":["Grid","Mřížka"],
+"柔光":["Glow","Záře"],
+"喵":["Meow","Mňau"],
+"还没吃东西呢":["Nothing eaten yet","Ještě nic"],
+"先去吃点好的吧":["Go eat something good","Běž si dát něco dobrého"],
+"喵！开了个好头":["Meow! Good start","Mňau! Dobrý začátek"],
+"继续加油":["Keep going","Jen tak dál"],
+"一半啦，喵呜":["Halfway, meow","Polovina, mňau"],
+"蛋白质别忘了":["Don't forget protein","Nezapomeň na bílkoviny"],
+"快到了喵":["Almost there, meow","Skoro tam, mňau"],
+"再来一点点":["Just a little more","Ještě kousek"],
+"今天吃饱啦":["Full for today","Dnes jsem sytá"],
+"摸摸肚子，喵":["Pat the belly, meow","Pohladit bříško, mňau"],
+"还可以吃":["Left:","Zbývá:"],
+"超出":["Over by","Přes o"],
+"千卡，喵…":["kcal, meow…","kcal, mňau…"],
+"刚刚好":["Just right","Akorát"],
+"呼噜呼噜…":["Purr purr…","Vrr vrr…"],
+"别戳我啦喵":["Stop poking me, meow","Nešťouchej, mňau"],
+"第":["Glass","Sklenice"],
+"杯，已喝":[", drunk",", vypito"],
+"喝到第":["Glass","Sklenice"],
+"杯":["","" ],
+"今天的喝水目标完成啦":["Today's water goal done","Dnešní pitný cíl splněn"],
+"保存到":["Saved to","Uloženo do"],
+"舔舔":["Lick lick","Lízu lízu"],
+"咕噜咕噜":["Purr purr","Vrr vrr"],
+"嗯？":["Hm?","Hm?"],
+"摸摸我":["Pet me","Pohlaď mě"],
+"喵呜":["Mew","Mňau"],
+"出来啦":["I'm out!","Jsem venku!"],
+"有东西！":["Something's there!","Něco tu je!"],
+"喵！":["Meow!","Mňau!"],
+"抓到啦":["Got it","Mám to"],
+"嘿！":["Hey!","Hej!"],
+"还想玩":["Want to play more","Ještě si hrát"],
+"昨天":["Yesterday","Včera"],
+"已吃":["Eaten","Snědeno"],
+"含运动消耗":["incl. exercise","vč. pohybu"],
+"蛋白":["Protein","Bílkoviny"],
+"纤维":["Fiber","Vláknina"],
+"还没有记录。拍张照或点「记一餐」开始吧。":["Nothing logged yet. Take a photo or tap “Log a meal” to start.","Zatím nic. Vyfoť jídlo nebo klepni na „Zapsat jídlo“."],
+"给":["to","do"],
+"添加食物":["Add food","Přidat jídlo"],
+"删除":["Delete","Smazat"],
+"热量":["Calories","Kalorie"],
+"克":["g","g"],
+"已超出":["Over","Překročeno"],
+"还差":["Still need","Chybí"],
+"食物":["Food","Jídlo"],
+"照片读取失败":["Couldn't read the photo","Fotku se nepodařilo načíst"],
+"当前不支持识别照片，请在上面用文字描述一下。":["Photo recognition isn't available here. Please describe it in text above.","Rozpoznání fotek tu není dostupné. Popiš jídlo textem nahoře."],
+"不可用，请手动填写。":["unavailable, please enter manually.","nedostupné, zadej ručně."],
+"先写一下吃了什么，或者加张照片":["Write what you ate, or add a photo","Napiš, co jsi snědl(a), nebo přidej fotku"],
+"当前不支持识别照片，请用文字描述":["Photo recognition isn't available, please describe in text","Rozpoznání fotek není dostupné, popiš textem"],
+"正在识别…":["Analyzing…","Rozpoznávám…"],
+"认出是「":["Recognized “","Rozpoznáno: „"],
+"」，正在网上查它的营养成分表…":["”, looking up its nutrition label online…","“, hledám nutriční tabulku na webu…"],
+"整包":["Whole pack","Celé balení"],
+"联网找到的营养表（每":["Nutrition label found online (per","Nutriční tabulka z webu (na"],
+"）：":["):","):"],
+"千卡，蛋白质":["kcal, protein","kcal, bílkoviny"],
+"。默认按":[". Calculated for",". Počítáno na"],
+"一份":["one serving","jednu porci"],
+"计算，只吃了一部分就改「克」。":["; if you ate only part, change the grams.","; pokud jsi snědl(a) jen část, uprav gramy."],
+"网上没找到这款产品，已按包装上拍到的营养成分表计算，请核对克数。":["Product not found online; calculated from the label in your photo. Please check the grams.","Produkt jsem na webu nenašel; počítáno z etikety na fotce. Zkontroluj gramy."],
+"网上没找到这款产品的营养表，下面是":["Couldn't find this product's label online; below are","Nutriční tabulku jsem na webu nenašel; níže jsou"],
+"估算值，建议拍一张包装背面的营养成分表再识别一次。":["estimates. Try photographing the nutrition label on the back.","odhady. Zkus vyfotit nutriční tabulku na zadní straně."],
+"已按包装上的营养成分表计算（当前不支持联网搜索），请核对克数。":["Calculated from the label (web search unavailable). Please check the grams.","Počítáno z etikety (hledání na webu není dostupné). Zkontroluj gramy."],
+"没识别出食物，换个说法试试":["No food recognized, try wording it differently","Jídlo nerozpoznáno, zkus to popsat jinak"],
+"识别失败：":["Recognition failed: ","Rozpoznání selhalo: "],
+"请稍后再试":["please try again later","zkus to později"],
+"份量":["Portion","Porce"],
+"核对一下":["Please check","Zkontroluj"],
+"删除这一行":["Delete this row","Smazat řádek"],
+"来源：":["Sources: ","Zdroje: "],
+"加一行":["Add row","Přidat řádek"],
+"清空":["Clear","Vymazat"],
+"合计":["Total","Celkem"],
+"至少填一个食物名":["Enter at least one food name","Zadej aspoň jedno jídlo"],
+"已记到":["Logged to","Zapsáno do"],
+"已删除":["Deleted","Smazáno"],
+"已把「":["Logged “","Zapsáno „"],
+"」记到":["” to","“ do"],
+"这一天还没有记录":["Nothing logged for this day","Tento den zatím nic"],
+"正在看你的饮食…":["Looking at your day…","Prohlížím tvůj den…"],
+"点评内容":["Review","Hodnocení"],
+"点评失败：":["Review failed: ","Hodnocení selhalo: "],
+"正在查询…":["Searching…","Hledám…"],
+"维生素":["Vitamin","Vitamín"],
+"丰富":["rich","bohaté"],
+"低":["Low","Nízký"],
+"中":["Medium","Střední"],
+"高":["High","Vysoký"],
+"不适用":["N/A","N/A"],
+"查询失败：":["Search failed: ","Hledání selhalo: "],
+"没查到，换个名字试试。":["Nothing found, try another name.","Nic nenalezeno, zkus jiný název."],
+"钠":["Sodium","Sodík"],
+"毫克":["mg","mg"],
+"每":["Per","Na"],
+"升糖指数：":["Glycemic index: ","Glykemický index: "],
+"记到今天":["Log to today","Zapsat na dnes"],
+"克）":["g)","g)"],
+"自定义克数":["Custom grams","Vlastní gramy"],
+"克数":["Grams","Gramy"],
+"加入":["Add","Přidat"],
+"填一下克数":["Enter the grams","Zadej gramy"],
+"」记到今天":["” to today","“ na dnes"],
+"移除":["Remove","Odebrat"],
+"全部清空":["Clear all","Vymazat vše"],
+"还没有食材，例如：鸡胸肉、西兰花、鸡蛋、番茄、豆腐。":["No ingredients yet, e.g. chicken breast, broccoli, eggs, tomatoes, tofu.","Zatím žádné suroviny, např. kuřecí prsa, brokolice, vejce, rajčata, tofu."],
+"，、":[", ",", "],
+"已清空食材":["Ingredients cleared","Suroviny vymazány"],
+"已移除":["Removed","Odebráno"],
+"先添加几样食材":["Add a few ingredients first","Nejdřív přidej pár surovin"],
+"正在想菜谱…":["Thinking of recipes…","Vymýšlím recepty…"],
+"没有得到菜谱，再试一次":["No recipes came back, try again","Žádné recepty, zkus to znovu"],
+"推荐失败：":["Suggestion failed: ","Návrh selhal: "],
+"每人份":["Per serving","Na porci"],
+"食材：":["Ingredients: ","Suroviny: "],
+"需要另买：":["To buy: ","Dokoupit: "],
+"、":[", ",", "],
+"吃了这道，记到今天":["Ate this, log to today","Snědl(a) jsem, zapsat na dnes"],
+"人份":["servings","porce"],
+"建议补蛋白":["Suggested protein","Doporučené bílkoviny"],
+"、碳水":[", carbs",", sacharidy"],
+"点开看方案":["Tap to see the plan","Klepni pro plán"],
+"删除这次运动":["Delete this workout","Smazat trénink"],
+"先写一下做了什么运动":["Write what workout you did","Napiš, jaký sport jsi dělal(a)"],
+"填一下时长":["Enter the duration","Zadej délku"],
+"填一下体重":["Enter your weight","Zadej váhu"],
+"正在计算消耗和补给方案…":["Calculating burn and recovery plan…","Počítám výdej a plán doplnění…"],
+"没算出来，换个说法试试":["Couldn't calculate, try wording it differently","Nepodařilo se, zkus to popsat jinak"],
+"已记录这次运动，消耗已加到今天的热量额度里。":["Workout logged; the burn was added to today's calorie budget.","Trénink zapsán; výdej se přičetl k dnešnímu limitu."],
+"计算失败：":["Calculation failed: ","Výpočet selhal: "],
+"消耗":["Burned","Spáleno"],
+"糖原消耗":["Glycogen used","Spotřeba glykogenu"],
+"现在补":["Eat now","Doplň teď"],
+"毫升":["ml","ml"],
+"水":["Water","Voda"],
+"补给方案":["Recovery plan","Plán doplnění"],
+"什么时候吃：":["When to eat: ","Kdy jíst: "],
+"电解质：":["Electrolytes: ","Elektrolyty: "],
+"吃了这个，记到这一餐":["Ate this, log to this meal","Snědl(a) jsem, zapsat"],
+"这是基于常见运动营养建议的估算，不是医疗建议。":["This is an estimate based on common sports nutrition advice, not medical advice.","Jde o odhad podle běžných doporučení sportovní výživy, ne o lékařskou radu."],
+"说完了，停止":["Done, stop","Hotovo, stop"],
+"正在听…":["Listening…","Poslouchám…"],
+"没有麦克风权限，可以在页面的权限菜单里打开":["No microphone permission; you can allow it in the page's permission menu","Chybí přístup k mikrofonu; povol ho v nabídce oprávnění stránky"],
+"语音暂时忙，稍后再试":["Voice is busy, try again later","Hlas je zaneprázdněný, zkus to později"],
+"语音识别出错了，再试一次":["Voice recognition failed, try again","Rozpoznání hlasu selhalo, zkus znovu"],
+"没有麦克风权限，可以继续打字":["No microphone permission; you can keep typing","Chybí přístup k mikrofonu; můžeš psát"],
+"语音没能启动，再试一次":["Voice didn't start, try again","Hlas se nespustil, zkus znovu"],
+"已记住，下次自动填好":["Saved, it'll be filled in next time","Uloženo, příště se vyplní samo"],
+"时长":["Duration","Délka"],
+"强度「":["intensity “","intenzita „"],
+"」":["”","“"],
+"已从描述里自动识别：":["Picked up from your description: ","Rozpoznáno z popisu: "],
+"。不对可以直接改。":[". Change it if it's wrong.",". Pokud nesedí, uprav to."],
+"热量（千卡）":["Calories (kcal)","Kalorie (kcal)"],
+"蛋白质（克）":["Protein (g)","Bílkoviny (g)"],
+"碳水（克）":["Carbs (g)","Sacharidy (g)"],
+"脂肪（克）":["Fat (g)","Tuky (g)"],
+"膳食纤维（克）":["Fiber (g)","Vláknina (g)"],
+"糖上限（克）":["Sugar limit (g)","Limit cukru (g)"],
+"盐上限（克）":["Salt limit (g)","Limit soli (g)"],
+"喝水目标（毫升）":["Water goal (ml)","Cíl pití (ml)"],
+"目标要大于":["Goal must be more than","Cíl musí být víc než"],
+"目标已保存":["Goals saved","Cíle uloženy"],
+"计划":["plan","plán"],
+"先把年龄、身高和现在体重填好。":["Fill in your age, height and current weight first.","Nejdřív vyplň věk, výšku a současnou váhu."],
+"体脂率看起来不太对，填":["That body fat looks off. Enter a number from","Tělesný tuk nevypadá správně. Zadej číslo"],
+"到":["to","až"],
+"之间的数字，不知道可以空着。":[", or leave it empty if unsure.",", nebo nech prázdné."],
+"只填目标体脂率的话，也需要填现在的体脂率，我才能算出目标体重。或者直接填目标体重。":["If you only give a target body fat, I also need your current body fat to work out a target weight. Or just enter a target weight.","Když zadáš jen cílový tuk, potřebuju i ten současný, abych spočítal cílovou váhu. Nebo zadej rovnou cílovou váhu."],
+"你现在体脂":["Your body fat is","Tvůj tuk je"],
+"，增肌时体脂一般会慢慢上升，很难同时降到":[". While building muscle body fat usually creeps up, so it's hard to also get down to",". Při nabírání tuk obvykle mírně roste, takže je těžké zároveň klesnout na"],
+"。建议先减脂到目标体脂，再开始增肌。":[". Cut to your target body fat first, then build muscle.",". Nejdřív zhubni na cílový tuk, pak nabírej."],
+"按体脂":["At","Při"],
+"算，你的目标体重大约是":["body fat, your target weight is about","tuku je tvoje cílová váha asi"],
+"填一下目标体重，比如从":["Enter a target weight, e.g. from","Zadej cílovou váhu, např. z"],
+"减到":["down to","na"],
+"，就填":[", enter",", zadej"],
+"减脂的目标体重要比现在轻哦。":["For fat loss, the target must be lighter than now.","Při hubnutí musí být cíl nižší než teď."],
+"为了不掉肌肉、不伤身体，热量没有再往下压，所以速度会慢一点。":["To protect muscle and health, calories weren't cut further, so progress will be a bit slower.","Kvůli svalům a zdraví jsem kalorie dál nesnižoval, takže to půjde trochu pomaleji."],
+"增到":["up to","na"],
+"增肌的目标体重要比现在重哦。":["For muscle gain, the target must be heavier than now.","Při nabírání musí být cíl vyšší než teď."],
+"你现在每周练":["You train","Trénuješ"],
+"次。增肌建议每周至少练":["× a week. For muscle gain, aim for at least","× týdně. Na nabírání se doporučuje aspoň"],
+"次力量，练得越规律，长的越多是肌肉而不是脂肪。":["strength sessions a week. The more consistent you are, the more of the gain is muscle rather than fat.","silové tréninky týdně. Čím pravidelněji, tím víc přibude svalů a ne tuku."],
+"按这个体重目标，预计体脂会到":["At this target weight, body fat should be about","Při této cílové váze bude tuk asi"],
+"左右，和你想要的":[", while you want",", ty chceš"],
+"有差距，可以把目标体重调":[". You could set the target weight a bit",". Můžeš cílovou váhu trochu"],
+"一点。":[".","."],
+"减":["Lose","Dolů"],
+"增":["Gain","Nahoru"],
+"年":["/","/"],
+"力量训练每周至少":["Strength training at least","Silový trénink aspoň"],
+"次，最好":["× a week, ideally","× týdně, ideálně"],
+"次，每次":["×, each about","×, každý asi"],
+"分钟左右":["min","min"],
+"每个部位每周练":["Train each muscle group for","Každou partii cvič"],
+"组，重量或次数慢慢往上加（渐进超负荷）":["sets a week, slowly adding weight or reps (progressive overload)","sérií týdně, postupně přidávej váhu nebo opakování (progresivní přetížení)"],
+"有氧每周":["Cardio","Kardio"],
+"分钟左右，保护心肺就够了":["min, enough for heart health","min, na zdraví srdce stačí"],
+"每晚睡":["Sleep","Spi"],
+"小时，肌肉是在休息时长的":["h a night; muscles grow while you rest","h denně; svaly rostou při odpočinku"],
+"力量训练每周":["Strength training","Silový trénink"],
+"次，保住肌肉，减的才主要是脂肪":["× a week to keep muscle, so you mostly lose fat","× týdně, aby sis udržel(a) svaly a hubl(a) hlavně tuk"],
+"分钟，快走、骑车、游泳都行":["min; brisk walking, cycling or swimming all work","min; svižná chůze, kolo nebo plavání"],
+"每天走":["Walk","Ujdi denně"],
+"步，比多练一小时更管用":["steps a day; it helps more than an extra hour of training","kroků; pomůže víc než hodina tréninku navíc"],
+"睡够":["Sleep at least","Spi aspoň"],
+"小时，睡不够会更饿、更难瘦":["h; too little sleep makes you hungrier and slows fat loss","h; nedostatek spánku zvyšuje hlad a brzdí hubnutí"],
+"次，有氧":["×, cardio","×, kardio"],
+"步以上":["steps or more","kroků a víc"],
+"主食：米饭、燕麦、红薯、全麦面包、面条，每餐都要有":["Carbs: rice, oats, sweet potato, wholegrain bread, pasta, at every meal","Sacharidy: rýže, ovesné vločky, batáty, celozrnný chléb, těstoviny, ke každému jídlu"],
+"蛋白：鸡胸肉、牛肉、鸡蛋、鱼虾、希腊酸奶、牛奶，每餐一掌心以上":["Protein: chicken breast, beef, eggs, fish and shrimp, Greek yogurt, milk, at least a palm per meal","Bílkoviny: kuřecí prsa, hovězí, vejce, ryby a krevety, řecký jogurt, mléko, aspoň dlaň na jídlo"],
+"好脂肪：坚果、牛油果、橄榄油，吃不够热量时加一把坚果最方便":["Good fats: nuts, avocado, olive oil; a handful of nuts is the easiest way to add calories","Zdravé tuky: ořechy, avokádo, olivový olej; hrst ořechů je nejsnazší způsob, jak přidat kalorie"],
+"练完":["Within","Do"],
+"小时内吃一顿碳水":["h after training, eat carbs","h po tréninku sněz sacharidy"],
+"蛋白，比如米饭配鸡肉，或者香蕉加一杯牛奶":["protein, e.g. rice with chicken, or a banana with a glass of milk","bílkoviny, např. rýže s kuřetem nebo banán se sklenicí mléka"],
+"一天吃":["Eat","Jez"],
+"顿，吃不下就加一杯奶昔":["meals a day; if it's too much, add a shake","jídel denně; když to nejde, přidej koktejl"],
+"每餐盘子一半是蔬菜，四分之一是蛋白，四分之一是主食":["Half the plate vegetables, a quarter protein, a quarter carbs","Půl talíře zelenina, čtvrtina bílkoviny, čtvrtina sacharidy"],
+"蛋白优先：鸡胸、鱼虾、鸡蛋、瘦牛肉、豆腐、无糖酸奶，能让你不容易饿":["Protein first: chicken, fish, eggs, lean beef, tofu, plain yogurt keep you full","Bílkoviny napřed: kuře, ryby, vejce, libové hovězí, tofu, bílý jogurt zasytí"],
+"主食选粗粮：燕麦、糙米、红薯、玉米，放在训练前后吃":["Choose whole grains: oats, brown rice, sweet potato, corn, around training","Vybírej celozrnné: ovesné vločky, hnědou rýži, batáty, kukuřici, kolem tréninku"],
+"少油炸、少奶茶和含糖饮料，零食换成水果或者无糖酸奶":["Less fried food, bubble tea and sugary drinks; snack on fruit or plain yogurt","Méně smaženého a slazených nápojů; svačina ovoce nebo bílý jogurt"],
+"每天喝够水，饿的时候先喝一杯":["Drink enough water; when hungry, have a glass first","Pij dost vody; při hladu nejdřív sklenici"],
+"三餐规律，每餐都有蛋白、主食和蔬菜":["Regular meals, each with protein, carbs and vegetables","Pravidelná jídla, vždy s bílkovinou, sacharidy a zeleninou"],
+"少喝含糖饮料":["Fewer sugary drinks","Méně slazených nápojů"],
+"每天吃":["Eat daily","Jez denně"],
+"预计需要":["Estimated time","Odhadovaná doba"],
+"周":["wk","týd."],
+"约":["~","~"],
+"达到":["","" ],
+"每周":["Per week","Týdně"],
+"左右":["approx.","zhruba"],
+"基础代谢约":["BMR about","Bazální metabolismus asi"],
+"千卡，按每周练":["kcal. Training","kcal. Při"],
+"次、每次":["× a week,","× týdně po"],
+"分钟，每天大约消耗":["min each, you burn about","min spálíš denně asi"],
+"千卡。":["kcal a day.","kcal."],
+"达到目标时，体脂预计在":["At your goal, body fat should be about","V cíli bude tuk asi"],
+"左右。":[".","."],
+"女性的增减速度、最低热量和蛋白量都按女性标准算。":["Rates, minimum calories and protein use female guidelines.","Tempo, minimum kalorií a bílkoviny podle doporučení pro ženy."],
+"按男性标准计算。":["Calculated with male guidelines.","Počítáno podle doporučení pro muže."],
+"每餐大概这样分":["Split per meal","Rozdělení na jídla"],
+"每天喝水":["Water per day","Voda denně"],
+"升左右":["L approx.","L zhruba"],
+"吃什么":["What to eat","Co jíst"],
+"怎么练":["How to train","Jak trénovat"],
+"设为我的每日目标":["Set as my daily goals","Nastavit jako denní cíle"],
+"帮我配一天的菜单":["make me a day's menu","sestaví jídelníček na den"],
+"这是根据常见公式估算的，每个人情况不同。按计划吃":["This is an estimate from common formulas; everyone is different. Follow it for","Jde o odhad podle běžných vzorců; každý je jiný. Drž se plánu"],
+"周后，看看体重变化，再回来调整。":["weeks, check your weight, then come back and adjust.","týdny, pak zkontroluj váhu a uprav plán."],
+"已经设为每日目标，首页圆环也更新了":["Set as daily goals; the home ring is updated","Nastaveno jako denní cíle; kruh na úvodní stránce je aktualizovaný"],
+"正在配菜单…":["Making a menu…","Sestavuji jídelníček…"],
+"没有生成菜单":["No menu was made","Jídelníček se nevytvořil"],
+"一天的菜单":["A day's menu","Jídelníček na den"],
+"（约":[" (~"," (~"],
+"千卡，蛋白":["kcal, protein","kcal, bílkoviny"],
+"生成失败":["Failed","Nepovedlo se"],
+"，稍后再试。":[", try again later.",", zkus to později."],
+"新手教程":["Tutorial","Průvodce"],
+"欢迎来到食记":["Welcome to FoodLog","Vítej v Jídelníčku"],
+"这是一个记录每天吃了什么的小工具：热量、蛋白质、碳水、脂肪都会帮你算好。花一分钟带你看看每个功能，点「继续」往下走。":["This little app tracks what you eat each day and works out calories, protein, carbs and fat for you. Take a minute to see each feature; tap “Next” to continue.","Tahle aplikace zapisuje, co denně sníš, a spočítá kalorie, bílkoviny, sacharidy a tuky. Za minutku ti ukážu všechny funkce; klepni na „Další“."],
+"今日热量圆环":["Today's calorie ring","Dnešní kruh kalorií"],
+"中间显示今天已经吃了多少、还能吃多少。圆环分成":["The middle shows how much you've eaten and how much is left. The ring has","Uprostřed vidíš, kolik jsi snědl(a) a kolik zbývá. Kruh má"],
+"段，每吃满一段，就会跳出一只小橘猫给你奖励。躺在圆环上的小橘猫，点它会动哦。":["parts; each time you fill one, a little orange cat pops out as a reward. Tap the cat lying on the ring and it moves.","části; po každé naplněné vyskočí kočička jako odměna. Klepni na kočičku na kruhu a pohne se."],
+"三大营养素":["Macros","Makroživiny"],
+"蛋白质、碳水、脂肪各有一条进度条，下面的小条是纤维、糖和盐。糖和盐超标时会变成黄色提醒你。":["Protein, carbs and fat each have a bar; the small ones below are fiber, sugar and salt. Sugar and salt turn yellow when you go over.","Bílkoviny, sacharidy a tuky mají každý svůj pruh; menší pod nimi jsou vláknina, cukr a sůl. Cukr a sůl zežloutnou, když je překročíš."],
+"对着饭菜拍一张，":["Take a photo of your food, and","Vyfoť jídlo a"],
+"会认出是什么并估算营养。拍包装食品时，它还会上网查这个产品真实的营养成分表。":["recognizes it and estimates the nutrition. For packaged food it also looks up the real nutrition label online.","ho rozpozná a odhadne živiny. U balených potravin navíc najde skutečnou nutriční tabulku na webu."],
+"矮脚猫小院":["Munchkin's yard","Kočičí dvorek"],
+"这里住着一只矮脚猫。它会自己溜达、钻进猫窝。点右上角的羽毛拿起逗猫棒，手指划一划，它就会追着扑。":["A munchkin cat lives here. It wanders around and hides in its bed. Tap the feather at the top right to pick up the toy, move your finger, and it will chase and pounce.","Bydlí tu kočička. Sama se prochází a leze do pelíšku. Klepni na pírko vpravo nahoře, pohybuj prstem a bude ho honit."],
+"按餐记录":["Log by meal","Zápis podle jídel"],
+"早餐、午餐、晚餐和加餐分开记。点每一餐右边的":["Breakfast, lunch, dinner and snacks are logged separately. Tap the","Snídaně, oběd, večeře a svačiny se zapisují zvlášť. Klepni na"],
+"就能往这一餐里加食物，点":["on the right of a meal to add food, tap","vpravo u jídla a přidej potravinu, klepni na"],
+"删除，删错了可以撤销。":["to delete, and you can undo mistakes.","pro smazání, omyl jde vrátit."],
+"每喝一杯（":["Tap a glass each time you drink one (","Klepni na sklenici po každém napití ("],
+"毫升）就点一下杯子。每次点，都会有一只小橘猫从水里爬出来。":["ml). Each tap, a little cat climbs out of the water.","ml). Pokaždé z vody vyleze kočička."],
+"直接打字或者用语音说「中午吃了一碗牛肉面和一个鸡蛋」，":["Type or say something like “beef noodle soup and an egg for lunch”, and","Napiš nebo řekni třeba „k obědu hovězí nudlová polévka a vejce“ a"],
+"会自动拆分并算好营养，确认后保存就行。也可以手动填写。":["splits it up and works out the nutrition. Confirm and save. You can also enter it by hand.","to rozdělí a spočítá živiny. Potvrď a ulož. Můžeš to zadat i ručně."],
+"把家里有的食材加进来，":["Add the ingredients you have at home, and","Přidej suroviny, co máš doma, a"],
+"会根据你的目标推荐能做的菜，还会告诉你每道菜的营养。":["suggests dishes for your goal, with the nutrition of each.","navrhne jídla podle tvého cíle i s živinami."],
+"运动补给":["Workout recovery","Doplnění po sportu"],
+"说一句「今天健身练了一个半小时」，时长会自动填好。":["Say “gym for an hour and a half today” and the duration fills in automatically.","Řekni „dnes hodinu a půl v posilovně“ a délka se vyplní sama."],
+"会根据消耗给你一份补充方案：该补多少碳水和蛋白质、吃什么。":["gives you a recovery plan based on what you burned: how much carbs and protein, and what to eat.","ti podle výdeje dá plán: kolik sacharidů a bílkovin a co sníst."],
+"在这里填上你的名字，首页就会跟你打招呼。还能制定增肌或减脂计划：填好现在的体重、目标体重和每周练多久，就会算出每天吃多少、大概几周能达到。":["Enter your name here and the home screen will greet you. You can also make a muscle-gain or fat-loss plan: enter your current and target weight and weekly training, and it works out daily calories and roughly how many weeks it takes.","Zadej tu své jméno a úvodní stránka tě pozdraví. Můžeš si i vytvořit plán na nabírání nebo hubnutí: zadej současnou a cílovou váhu a tréninky týdně, a spočítá se denní příjem a zhruba kolik týdnů to potrvá."],
+"准备好啦！":["All set!","Hotovo!"],
+"现在就去记下今天的第一餐吧。想再看一遍教程，可以去「我的」页面点「重看新手教程」。":["Go log your first meal of the day. To see this again, go to “Me” and tap “Replay the tutorial”.","Zapiš si první dnešní jídlo. Průvodce znovu najdeš v „Já“ pod „Znovu ukázat průvodce“."],
+"开始使用":["Start","Začít"],
+"继续":["Next","Další"],
+"跳过":["Skip","Přeskočit"],
+"上一步":["Back","Zpět"],
+"语言":["Language","Jazyk"],
+"通过公开链接打开时，":["When opened through the public link, ","Při otevření přes veřejný odkaz "],
+"功能（拍照识别、":["features (photo recognition, ","funkce (rozpoznání fotek, "],
+"记录、做菜推荐、运动补给的方案）用不了，其他功能都能正常用：手动记录、喝水、增肌减脂计划、备份码。":["logging, recipe ideas, workout recovery plans) don't work. Everything else works: manual logging, water, muscle/fat-loss plan and backup code.","zápis, recepty, plány po sportu) nefungují. Vše ostatní funguje: ruční zápis, pití, plán na nabírání/hubnutí a záložní kód."],
+"检测码":["Code","Kód"],
+"拍照或选照片":["Take or choose a photo","Vyfotit nebo vybrat fotku"],
+"已经登录了，但在这种打开方式下":["You're signed in, but","Jsi přihlášen(a), ale v tomto zobrazení"],
+"功能用不了。请在":["features don't work when opened this way. Try opening this link in the","funkce nefungují. Zkus odkaz otevřít v aplikaci"],
+"里，或者电脑浏览器里打开这个链接试试；手动记录不受影响。":["or in a computer browser; manual logging still works.","nebo v prohlížeči na počítači; ruční zápis funguje dál."],
+"去":["Sign in at","Přihlásit se na"],
+"登录":["",""],
+"，登录好以后回到这个链接刷新一下。":[", then come back to this link and refresh.",", pak se vrať na tento odkaz a obnov stránku."],
+"我的备份码":["My backup code","Můj záložní kód"],
+"没登录时，记录只存在这台手机的浏览器里。生成备份码并保存好（发给自己、存到备忘录都行），换手机或清了浏览器以后，粘贴回来就能恢复全部记录。":["When you're not signed in, your log lives only in this phone's browser. Make a backup code and keep it somewhere safe (send it to yourself or save it in Notes). If you switch phones or clear the browser, paste it back to restore everything.","Bez přihlášení jsou záznamy jen v prohlížeči tohoto telefonu. Vytvoř si záložní kód a ulož ho (pošli si ho nebo ho dej do poznámek). Po změně telefonu nebo vymazání prohlížeče ho vlož zpět a vše se obnoví."],
+"生成备份码":["Make backup code","Vytvořit kód"],
+"复制备份码":["Copy code","Kopírovat kód"],
+"用备份码恢复":["Restore from a code","Obnovit z kódu"],
+"粘贴备份码":["Paste your backup code","Vlož záložní kód"],
+"恢复记录":["Restore","Obnovit"],
+"备份码已生成，复制下来存好":["Backup code ready, copy and keep it","Kód je hotový, zkopíruj a ulož ho"],
+"已复制备份码":["Code copied","Kód zkopírován"],
+"请长按选中后复制":["Long-press to select and copy","Podrž, označ a zkopíruj"],
+"备份码不对，检查一下是不是完整复制了":["That code doesn't look right, check you copied all of it","Kód nesedí, zkontroluj, že je celý"],
+"已恢复":["Restored","Obnoveno"],
+"条饮食记录":["food entries","záznamů"],
+"现在没有登录，记录只保存在这台手机的浏览器里。拍照识别、":["You're not signed in, so your log is saved only in this phone's browser. Photo recognition and ","Nejsi přihlášen(a), takže se záznamy ukládají jen v prohlížeči tohoto telefonu. Rozpoznání fotek a "],
+"记录这些功能需要登录":["logging need you to sign in to","zápis vyžadují přihlášení do"],
+"后才能用，手动记录随时都能用。":["; manual logging always works.","; ruční zápis funguje vždy."],
+"中文":["中文","中文"],
+"·":["·","·"],
+"…":["…","…"],
+"—":["—","—"]
+};
+
+const LANG=(()=>{try{return localStorage.getItem('shiji-lang')||'zh'}catch(e){return 'zh'}})(),LI=LANG==='en'?0:LANG==='cs'?1:-1;
+const CJK=/[\u4e00-\u9fff\u3000-\u303f\uff01-\uff5e·…—]+/g;
+function trRun(r){const h=I18N[r];if(h)return h[LI];const out=[];let i=0;
+ while(i<r.length){let k=null;for(let L=Math.min(40,r.length-i);L>0;L--){const c=r.substr(i,L);if(I18N[c]){k=c;break}}
+  if(k){out.push(I18N[k][LI]);i+=k.length}else{out.push(r[i]);i++}}
+ return out.filter(x=>x!=='').join(' ').replace(/\s+([,.):;!?”“])/g,'$1').replace(/([(“„])\s+/g,'$1')}
+function tr(str){if(LI<0||!str||!CJK.test(str)){CJK.lastIndex=0;return str}CJK.lastIndex=0;
+ return str.replace(CJK,(m,off,s)=>{let t=trRun(m);const pv=s[off-1],nx=s[off+m.length];
+  if(t&&pv&&/[\w%)]/.test(pv)&&/^[\w(~“„]/.test(t))t=' '+t;if(t&&nx&&/[\w(]/.test(nx)&&/[\w%:)”“.,]$/.test(t))t=t+' ';return t}).replace(/ +([.,;:!?])(?=\s|$)/g,'$1')}
+const TR_ATTR=['placeholder','aria-label','title','alt'];
+function trNode(n){if(LI<0)return;
+ if(n.nodeType===3){const p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName))return;const v=n.nodeValue;if(!CJK.test(v)){CJK.lastIndex=0;return}CJK.lastIndex=0;
+  if(p.nodeName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.textContent);const t=tr(v);if(t!==v)n.nodeValue=t;return}
+ if(n.nodeType!==1||/^(SCRIPT|STYLE)$/.test(n.nodeName))return;
+ for(const a of TR_ATTR){const v=n.getAttribute(a);if(v){const t=tr(v);if(t!==v)n.setAttribute(a,t)}}
+ if(n.nodeName==='TEXTAREA')return;
+ for(const c of n.childNodes)trNode(c)}
+if(LI>=0){document.documentElement.lang=LANG;trNode(document.body);document.title=tr(document.title);
+ new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(trNode);else if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target)}
+  const t=tr(document.title);if(t!==document.title)document.title=t}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:TR_ATTR})}
+
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -495,10 +1105,10 @@ function toast(t,undo){if($('cat')?.classList.contains('on'))return;const e=$('t
 function setStatus(t){$('status').textContent=t}
 
 
-const BODY={gSex:'sex',gAge:'age',gH:'height',gW:'weight',gAct:'act',gAim:'aim',tW:'weight',tGoal:'tGoal',pName:'name'};
+const BODY={gSex:'sex',gAge:'age',gH:'height',gW:'weight',gBf:'bf',gTW:'tw',gTBf:'tbf',gDays:'days',gMin:'mins',gGoal:'goal',tW:'weight',tGoal:'tGoal',pName:'name'};
 const BK=[...new Set(Object.values(BODY))];
 function pickBody(o){const r={};for(const k of BK)if(o&&o[k]!=null&&o[k]!=='')r[k]=o[k];return r}
-function fillBody(){hello();setTimeout(()=>{const ts=$('tSum');if(ts)ts.textContent=`体重 ${$('tW').value} kg · ${$('tGoal').value} · 备注`},0);for(const[id,k]of Object.entries(BODY)){const e=$(id),v=S.profile[k];if(e&&v!=null&&v!==''&&document.activeElement!==e)e.value=v}}
+function fillBody(){hello();setTimeout(()=>{const ts=$('tSum');if(ts)ts.textContent=`体重 ${$('tW').value} kg · ${$('tGoal').value} · 备注`},0);for(const[id,k]of Object.entries(BODY)){const e=$(id),v=S.profile[k];if(e&&v!=null&&v!==''&&document.activeElement!==e)e.value=v}if($('planCard'))setGoalSeg($('gGoal').value)}
 const CHEER=['今天也要好好吃饭，继续加油！','每一口都算数，你做得很好。','蛋白质吃够，力气就够。','慢慢来，坚持就是最厉害的。','多喝水，小橘猫也在陪你。','今天比昨天更好一点点就够了。','身体会记住你的每一份努力。','别忘了吃蔬菜，加油冲！','练得辛苦，吃得也要认真。','稳稳地，离目标又近一步。'];
 let cheerI=Math.floor(Math.random()*CHEER.length),hiPart='';
 function hello(next){const h=new Date().getHours(),g=h<5?'晚安':h<11?'早安':h<14?'中午好':h<18?'下午好':h<22?'晚上好':'晚安',n=(S.profile?.name||'').trim();
@@ -506,7 +1116,7 @@ function hello(next){const h=new Date().getHours(),g=h<5?'晚安':h<11?'早安':
  const hi=$('hi'),c=$('cheer');if(!hi)return;hi.textContent=n?`${g}，${n}`:g;
  c.textContent=(g==='晚安'?'早点休息，明天继续努力。':CHEER[cheerI]);document.title=(n?n+'的':'')+'食记'}
 /* ---------- storage ---------- */
-function loadLocal(){try{const j=JSON.parse(localStorage.getItem('shiji-v1')||'null');if(j){S.days=j.days||{};S.acts=j.acts||{};S.water=j.water||{};S.profile={goals:{...DEF,...(j.profile?.goals||{})},pantry:j.profile?.pantry||[],...pickBody(j.profile),theme:j.profile?.theme}}}catch(e){}}
+function loadLocal(){try{const j=JSON.parse(localStorage.getItem('shiji-v1')||'null');if(j){S.days=j.days||{};S.acts=j.acts||{};S.water=j.water||{};S.profile={goals:{...DEF,...(j.profile?.goals||{})},pantry:j.profile?.pantry||[],...pickBody(j.profile),theme:j.profile?.theme,tourSeen:j.profile?.tourSeen}}}catch(e){}}
 function saveLocal(){try{localStorage.setItem('shiji-v1',JSON.stringify({days:S.days,acts:S.acts,water:S.water,profile:S.profile}))}catch(e){}}
 const chain={};
 function queue(k,fn){chain[k]=(chain[k]||Promise.resolve()).then(fn).catch(e=>toast('保存失败：'+(e?.code==='quota_exceeded'?'存储已满':e?.message||e?.code||'未知错误')))}
@@ -516,21 +1126,21 @@ function saveDay(date){
  else saveLocal();
 }
 function saveProfile(){
- const p={goals:{...S.profile.goals},pantry:[...S.profile.pantry],...pickBody(S.profile),theme:{...(S.profile.theme||{})}};
+ const p={goals:{...S.profile.goals},pantry:[...S.profile.pantry],...pickBody(S.profile),theme:{...(S.profile.theme||{})},tourSeen:S.profile.tourSeen?1:0};
  if(S.mode==='cloud')queue('profile',()=>profRef.set(p));else saveLocal();
 }
 loadLocal();
 
 async function initCloud(){
- if(!window.claude?.use)return setStatus('');
+ if(!(await waitClaude())){setStatus('');diag('E1');return}
  let db=null,u=null;
  try{[db,u]=await Promise.all([claude.use('db'),claude.use('user')])}catch(e){}
  let id=null;try{id=u?await u.id():null}catch(e){}
- if(!db||!id){setStatus('');return}
+ if(!db||!id){setStatus('');diag(!u?'E2':!id?'E3':'E4');if(!u)document.body.classList.add('pubview');return}
  profRef=db.doc(`data/users/${id}/profile`);dayCol=profRef.collection('days');
  initMembers(db,u,id);
  const localDays=S.days,localProf=S.profile;let merged=false,profSeen=false;
- S.mode='cloud';setStatus('');
+ S.mode='cloud';setStatus('');$('bkCard').hidden=true;document.body.classList.add('signedin');
  const t=setTimeout(()=>setStatus('暂时连不上云端，显示的可能不是最新数据。'),10000);
  dayCol.orderBy('date','desc').limit(500).onSnapshot(s=>{
   const m={},ma={},mw={};s.docs.forEach(d=>{const v=d.data();if(Array.isArray(v?.entries))m[d.id]=v.entries;if(Array.isArray(v?.acts))ma[d.id]=v.acts;if(num(v?.water))mw[d.id]=num(v.water)});
@@ -544,7 +1154,7 @@ async function initCloud(){
   renderDay();renderActs();
  },e=>{clearTimeout(t);setStatus('云端同步出错（'+e.code+'），刷新页面后再试。')});
  profRef.onSnapshot(s=>{
-  if(s.exists){const v=s.data();S.profile={goals:{...DEF,...(v.goals||{})},pantry:Array.isArray(v.pantry)?[...v.pantry]:[],...pickBody(v),theme:v.theme&&typeof v.theme==='object'?{...v.theme}:S.profile.theme}}
+  if(s.exists){const v=s.data();S.profile={goals:{...DEF,...(v.goals||{})},pantry:Array.isArray(v.pantry)?[...v.pantry]:[],...pickBody(v),theme:v.theme&&typeof v.theme==='object'?{...v.theme}:S.profile.theme,tourSeen:v.tourSeen||S.profile.tourSeen}}
   else if(!s.metadata.fromCache&&!profSeen&&(localProf.pantry.length||JSON.stringify(localProf.goals)!==JSON.stringify(DEF))){S.profile=localProf;saveProfile()}
   if(!s.metadata.fromCache)profSeen=true;
   renderGoals();renderPantry();renderDay();fillBody();applyTheme();
@@ -582,15 +1192,18 @@ function adminPanel(){
  db.collection('blocked').onSnapshot(s=>{blk=new Set(s.docs.map(d=>d.id));draw()},()=>{});
 }
 /* ---------- AI ---------- */
+function diag(c){const e=$('aiDiag');if(e)e.textContent=e.textContent?e.textContent+'·'+c:c}
+async function waitClaude(){for(let i=0;i<20&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,250));return !!window.claude?.use}
 async function initAI(){
- if(!window.claude?.use){document.body.classList.add('noai');return}
+ if(!(await waitClaude())){document.body.classList.add('noai');return}
  try{AI=await claude.use('sample')}catch(e){AI=null}
- if(!AI){document.body.classList.add('noai');return}
+ if(!AI){document.body.classList.add('noai');diag('E5');if(S.mode==='cloud')document.body.classList.add('signedin');return}
  try{lim=await AI.limits()}catch(e){lim={}}
  if(lim.webSearch)$('wsWrap').style.display='block';
 }
 async function askJSON(prompt,opts={}){
  if(!AI)throw{message:'AI 不可用'};
+ if(LI>=0)prompt+=`\n\n重要：所有给用户看的文字（食物名称、份量描述、说明、建议、步骤、提示等）都必须用${LANG==='en'?'English':'Czech (čeština)'}写；JSON 键名和数字保持不变。`;
  try{return await AI.json(prompt,opts)}
  catch(e){if(e?.code==='not_granted'){document.body.classList.add('noai')}
   throw{message:e?.code==='rate_limited'?'请求太频繁了，稍等一会儿再试':(e?.message||'AI 请求失败')}}
@@ -1000,7 +1613,7 @@ $('tGo').addEventListener('click',async()=>{
 function renderPlan(v){
  const p=v.plan||{},o=(Array.isArray(v.options)?v.options:[]).slice(0,4);
  const tiles=[[r0(v.kcal),'千卡 消耗'],[r0(v.glycogen_g),'克 糖原消耗'],[r0(p.protein),'克 蛋白质 现在补'],[r0(p.carbs),'克 碳水 现在补'],[r0(p.water_ml),'毫升 水']];
- $('tOut').innerHTML=`<h3>补给方案</h3><p>${esc(v.summary||'')}</p><div class="plan">${tiles.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+ $('tOut').innerHTML=`<h3>补给方案</h3><p>${esc(v.summary||'')}</p><div class="gplan">${tiles.map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div>
  <p><b>什么时候吃：</b>${esc(p.timing||'')}</p>${p.electrolytes?`<p><b>电解质：</b>${esc(p.electrolytes)}</p>`:''}${p.leucine?`<p class="note">${esc(p.leucine)}</p>`:''}
  <div class="recipes">${o.map((x,i)=>`<article class="card rc"><h4>${esc(x.name)}</h4><p>${esc(x.detail||'')}</p><div class="nut"><span><b>${r0(x.kcal)}</b> 千卡</span>${NK.slice(0,3).map(([k,nm,u,c])=>`<span><i class="dot" style="background:var(${c})"></i>${nm} <b>${r1(x[k])}</b>${u}</span>`).join('')}</div><button class="red sm" data-po="${i}">吃了这个，记到这一餐</button></article>`).join('')}</div>
  ${v.rest_of_day?`<div class="ai-txt">${esc(v.rest_of_day)}</div>`:''}
@@ -1037,7 +1650,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-mic]');if(
 
 /* ---------- body profile: remember once, editable ---------- */
 $('cheer').addEventListener('click',()=>hello(true));$('cheer').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hello(true)}});setInterval(()=>hello(),60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)hello(true)});
-for(const[id,k]of Object.entries(BODY))$(id).addEventListener('change',e=>{const el=e.target,v=el.type==='number'?num(el.value):el.value;if(el.type==='number'&&v<=0)return;if(S.profile[k]===v)return;S.profile[k]=v;fillBody();saveProfile();if(k==='name')touchMember();toast('已记住，下次自动填好')});
+for(const[id,k]of Object.entries(BODY))$(id).addEventListener('change',e=>{const el=e.target;let v=el.type==='number'?num(el.value):el.value;if(el.type==='number'&&v<=0){if(el.value.trim()!=='')return;v=''}if(S.profile[k]===v)return;S.profile[k]=v;fillBody();saveProfile();if(k==='name')touchMember();toast('已记住，下次自动填好')});
 /* ---------- duration & intensity from words ---------- */
 const CNN={零:0,〇:0,一:1,二:2,两:2,俩:2,三:3,四:4,五:5,六:6,七:7,八:8,九:9};
 function cn2n(t){if(/^[0-9.]+$/.test(t))return parseFloat(t);let n=0,c=0;for(const ch of t){if(ch==='十'){n+=(c||1)*10;c=0}else if(ch==='百'){n+=(c||1)*100;c=0}else c=CNN[ch]??0}return n+c}
@@ -1057,12 +1670,80 @@ $('tAct').addEventListener('input',()=>{const t=$('tAct').value,m=parseDur(t),i=
 const GF=[['kcal','热量（千卡）'],['protein','蛋白质（克）'],['carbs','碳水（克）'],['fat','脂肪（克）'],['fiber','膳食纤维（克）'],['sugar','糖上限（克）'],['salt','盐上限（克）'],['water','喝水目标（毫升）']];
 function renderGoals(){if($('goalFields').contains(document.activeElement))return;$('goalFields').innerHTML=GF.map(([k,n])=>`<div><label for="g-${k}">${n}</label><input id="g-${k}" type="number" inputmode="decimal" value="${r1(S.profile.goals[k])}"></div>`).join('')}
 $('saveGoals').addEventListener('click',()=>{const g={};for(const[k]of GF){const v=num($('g-'+k).value);if(v<=0)return toast('目标要大于 0');g[k]=v}S.profile.goals=g;saveProfile();renderDay();toast('目标已保存')});
-$('calc').addEventListener('click',()=>{const w=num($('gW').value),h=num($('gH').value),a=num($('gAge').value);if(!w||!h||!a)return toast('填完整身体数据');
- const bmr=10*w+6.25*h-5*a+($('gSex').value==='m'?5:-161),tdee=bmr*num($('gAct').value),aim=num($('gAim').value),kcal=Math.round((tdee+aim)/10)*10;
- const protein=Math.round(w*(aim<0?1.8:aim>0?2:1.5)),fat=Math.round(kcal*.27/9),carbs=Math.max(Math.round((kcal-protein*4-fat*9)/4),50),fiber=Math.round(kcal/1000*14),sugar=Math.round(kcal*.1/4),salt=5;
- const v={kcal,protein,carbs,fat,fiber,sugar,salt};for(const[k]of GF)$('g-'+k).value=v[k];
- for(const[id,k]of Object.entries(BODY))if(id[0]==='g'){const el=$(id);S.profile[k]=el.type==='number'?num(el.value):el.value}saveProfile();fillBody();
- $('calcOut').textContent=`基础代谢约 ${Math.round(bmr)} 千卡，日常消耗约 ${Math.round(tdee)} 千卡。已填入左边，确认后点「保存目标」。`});
+/* ---------- 计划 ---------- */
+function setGoalSeg(g){if(!['bulk','cut','keep'].includes(g))g='bulk';$('gGoal').value=g;$('planCard').dataset.g=g;document.querySelectorAll('#goalSeg button').forEach(b=>b.setAttribute('aria-checked',b.dataset.g===g))}
+document.querySelectorAll('#goalSeg button').forEach(b=>b.addEventListener('click',()=>{setGoalSeg(b.dataset.g);$('gGoal').dispatchEvent(new Event('change'))}));
+setGoalSeg(S.profile.goal||'bulk');
+let goalPlan=null;
+function makePlan(){
+ const sex=$('gSex').value,f=sex==='f',age=num($('gAge').value),h=num($('gH').value),w=num($('gW').value),bf=num($('gBf').value),goal=$('gGoal').value;
+ let tw=num($('gTW').value);const tbf=num($('gTBf').value),days=num($('gDays').value),mins=num($('gMin').value),hrs=days*mins/60;
+ if(!age||!h||!w)return{err:'先把年龄、身高和现在体重填好。'};
+ if(bf&&(bf<3||bf>60))return{err:'体脂率看起来不太对，填 3 到 60 之间的数字，不知道可以空着。'};
+ const lbm=bf?w*(1-bf/100):null,fat=bf?w*bf/100:null;
+ const bmr=lbm?370+21.6*lbm:10*w+6.25*h-5*age+(f?-161:5);
+ const af=Math.min(1.25+0.05*hrs,1.9),tdee=bmr*af;
+ const pMus=hrs>=3?(f?.5:.6):(f?.35:.45);
+ const notes=[];
+ if(goal!=='keep'&&!tw&&tbf){
+  if(!bf)return{err:'只填目标体脂率的话，也需要填现在的体脂率，我才能算出目标体重。或者直接填目标体重。'};
+  if(goal==='cut')tw=lbm/(1-tbf/100);
+  else{const x=(tbf/100*w-fat)/((1-pMus)-tbf/100);if(x<=0)return{err:`你现在体脂 ${bf}% ，增肌时体脂一般会慢慢上升，很难同时降到 ${tbf}%。建议先减脂到目标体脂，再开始增肌。`};tw=w+x}
+  tw=Math.round(tw*10)/10;notes.push(`按体脂 ${tbf}% 算，你的目标体重大约是 ${tw} kg。`)}
+ let kcal=tdee,rate=0,weeks=0;
+ if(goal==='cut'){
+  if(!tw)return{err:'填一下目标体重，比如从 80 kg 减到 70 kg，就填 70。'};
+  if(tw>=w)return{err:'减脂的目标体重要比现在轻哦。'};
+  const lean=bf&&bf<(f?22:15);rate=Math.min(Math.max(w*(lean?.005:.007),.25),1);
+  const floor=Math.max(f?1200:1500,bmr*.95);kcal=tdee-rate*7700/7;
+  if(kcal<floor){kcal=floor;rate=Math.max((tdee-kcal)*7/7700,.1);notes.push('为了不掉肌肉、不伤身体，热量没有再往下压，所以速度会慢一点。')}
+ }else if(goal==='bulk'){
+  if(!tw)return{err:'填一下目标体重，比如从 65 kg 增到 72 kg，就填 72。'};
+  if(tw<=w)return{err:'增肌的目标体重要比现在重哦。'};
+  const tf=hrs<2?.6:hrs<4?.85:hrs<=7?1:1.1;rate=w*(f?.0018:.0025)*tf;
+  kcal=tdee+Math.min(Math.max(rate*7700/7,200),500);
+  if(days<3)notes.push(`你现在每周练 ${days} 次。增肌建议每周至少练 3 次力量，练得越规律，长的越多是肌肉而不是脂肪。`);
+ }
+ kcal=Math.round(kcal/10)*10;
+ const diff=goal==='keep'?0:Math.abs(tw-w);weeks=rate?Math.ceil(diff/rate):0;
+ const pk=goal==='cut'?(f?2:2.2):goal==='bulk'?(f?1.8:2):(f?1.6:1.8);
+ const pw=goal==='cut'?(w+tw)/2:w,protein=Math.round(pw*pk),fatg=Math.round(Math.max(kcal*.25/9,w*(f?.8:.7))),carbs=Math.max(Math.round((kcal-protein*4-fatg*9)/4),60);
+ const g={kcal,protein,carbs,fat:fatg,fiber:Math.round(kcal/1000*14),sugar:Math.round(kcal*.1/4),salt:5,water:Math.round(w*35/100)*100};
+ let bfEnd=null;if(bf&&goal!=='keep'){const fe=goal==='cut'?fat-diff*.85:fat+diff*(1-pMus);bfEnd=Math.max(fe/tw*100,3)}
+ if(bf&&tbf&&bfEnd&&Math.abs(bfEnd-tbf)>2&&notes.length===0)notes.push(`按这个体重目标，预计体脂会到 ${bfEnd.toFixed(1)}% 左右，和你想要的 ${tbf}% 有差距，可以把目标体重调${(goal==='cut')===(bfEnd>tbf)?'低':'高'}一点。`);
+ const end=new Date(Date.now()+weeks*7*864e5);
+ return{sex,f,goal,w,tw,bf,bfEnd,days,mins,hrs,bmr,tdee,kcal,rate,weeks,end,g,notes}}
+function showPlan(P){const o=$('planOut');if(P.err){o.innerHTML=`<div class="gplan"><p class="warn">${esc(P.err)}</p></div>`;return}
+ goalPlan=P;const G={bulk:'增肌',cut:'减脂',keep:'保持'}[P.goal],dir=P.goal==='cut'?'减':'增';
+ const mo=P.weeks?`${P.end.getFullYear()}年${P.end.getMonth()+1}月`:'';
+ const train=P.goal==='bulk'?[`力量训练每周至少 3 次，最好 4 次，每次 60 分钟左右`,`每个部位每周练 10 到 20 组，重量或次数慢慢往上加（渐进超负荷）`,`有氧每周 1 到 2 次，每次 20 分钟左右，保护心肺就够了`,`每晚睡 7 到 9 小时，肌肉是在休息时长的`]
+  :P.goal==='cut'?[`力量训练每周 3 到 4 次，保住肌肉，减的才主要是脂肪`,`有氧每周 2 到 3 次，每次 30 到 45 分钟，快走、骑车、游泳都行`,`每天走 8000 到 10000 步，比多练一小时更管用`,`睡够 7 小时，睡不够会更饿、更难瘦`]
+  :[`力量训练每周 2 到 3 次，有氧 2 次`,`每天走 7000 步以上`];
+ const eat=P.goal==='bulk'?[`主食：米饭、燕麦、红薯、全麦面包、面条，每餐都要有`,`蛋白：鸡胸肉、牛肉、鸡蛋、鱼虾、希腊酸奶、牛奶，每餐一掌心以上`,`好脂肪：坚果、牛油果、橄榄油，吃不够热量时加一把坚果最方便`,`练完 1 小时内吃一顿碳水 + 蛋白，比如米饭配鸡肉，或者香蕉加一杯牛奶`,`一天吃 4 到 5 顿，吃不下就加一杯奶昔`]
+  :P.goal==='cut'?[`每餐盘子一半是蔬菜，四分之一是蛋白，四分之一是主食`,`蛋白优先：鸡胸、鱼虾、鸡蛋、瘦牛肉、豆腐、无糖酸奶，能让你不容易饿`,`主食选粗粮：燕麦、糙米、红薯、玉米，放在训练前后吃`,`少油炸、少奶茶和含糖饮料，零食换成水果或者无糖酸奶`,`每天喝够水，饿的时候先喝一杯`]
+  :[`三餐规律，每餐都有蛋白、主食和蔬菜`,`少喝含糖饮料`];
+ const per=n=>Math.round(P.kcal*n/10)*10;
+ o.innerHTML=`<div class="gplan"><h4 style="margin-top:0">${G}计划${P.goal!=='keep'?`：${r1(P.w)} → ${r1(P.tw)} kg`:''}</h4>
+ <div class="pbig"><div><small>每天吃</small><b>${P.kcal}</b><small>千卡</small></div>${P.goal!=='keep'?`<div><small>预计需要</small><b>${P.weeks} 周</b><small>约 ${mo}达到</small></div><div><small>每周${dir}</small><b>${P.rate<.3?P.rate.toFixed(2):r1(P.rate)} kg</b><small>左右</small></div>`:''}<div><small>蛋白 / 碳水 / 脂肪</small><b style="font-size:18px">${P.g.protein} / ${P.g.carbs} / ${P.g.fat}</b><small>克</small></div></div>
+ ${P.notes.map(n=>`<p class="warn">${esc(n)}</p>`).join('')}
+ <p class="note">基础代谢约 ${Math.round(P.bmr)} 千卡，按每周练 ${P.days} 次、每次 ${P.mins} 分钟，每天大约消耗 ${Math.round(P.tdee)} 千卡。${P.bfEnd?`达到目标时，体脂预计在 ${P.bfEnd.toFixed(1)}% 左右。`:''}${P.f?'女性的增减速度、最低热量和蛋白量都按女性标准算。':'按男性标准计算。'}</p>
+ <h4>每餐大概这样分</h4><ul><li>早餐 ${per(.25)} 千卡 · 午餐 ${per(.3)} 千卡 · 晚餐 ${per(.3)} 千卡 · 加餐 ${per(.15)} 千卡</li><li>每天喝水 ${r1(P.g.water/1000)} 升左右</li></ul>
+ <h4>吃什么</h4><ul>${eat.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <h4>怎么练</h4><ul>${train.map(x=>`<li>${x}</li>`).join('')}</ul>
+ <div class="row" style="margin-top:14px"><button id="planUse" class="red">设为我的每日目标</button><button id="planAI" class="ghost">AI 帮我配一天的菜单</button></div>
+ <div id="planMenu"></div>
+ <p class="note">这是根据常见公式估算的，每个人情况不同。按计划吃 2 到 3 周后，看看体重变化，再回来调整。</p></div>`;
+ $('planUse').onclick=()=>{S.profile.goals={...S.profile.goals,...P.g};saveProfile();renderGoals();renderDay();toast('已经设为每日目标，首页圆环也更新了')};
+ $('planAI').onclick=planMenu;
+ if(document.body.classList.contains('noai'))$('planAI').hidden=true}
+async function planMenu(){const P=goalPlan;if(!P)return;const box=$('planMenu'),btn=$('planAI');btn.disabled=true;box.innerHTML='<p class="note">正在配菜单…</p>';
+ try{const r=await askJSON(`你是营养师。为一位${P.f?'女性':'男性'}（体重 ${P.w} kg，目标：${{bulk:'增肌',cut:'减脂',keep:'保持'}[P.goal]}）配一天的中式家常菜单。每天总量：${P.kcal} 千卡，蛋白质 ${P.g.protein} g，碳水 ${P.g.carbs} g，脂肪 ${P.g.fat} g。分早餐、午餐、晚餐、加餐。食材要在中国超市容易买到，做法简单。返回 JSON：{"meals":[{"name":"早餐","foods":[{"name":"食物","amount":"份量（克）"}],"kcal":数字,"protein":数字}],"tips":["一句提示"]}`);
+  const ms=Array.isArray(r?.meals)?r.meals:[];if(!ms.length)throw{message:'没有生成菜单'};
+  box.innerHTML=`<h4>一天的菜单</h4>`+ms.map(m=>`<p style="margin:8px 0"><b>${esc(m.name)}</b>（约 ${r0(num(m.kcal))} 千卡，蛋白 ${r0(num(m.protein))} g）<br>${(Array.isArray(m.foods)?m.foods:[]).map(x=>esc(x.name)+' '+esc(x.amount)).join('、')}</p>`).join('')+(Array.isArray(r.tips)&&r.tips.length?`<ul>${r.tips.slice(0,3).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>`:'')}
+ catch(e){box.innerHTML=`<p class="warn">${esc(e?.message||'生成失败')}，稍后再试。</p>`}
+ btn.disabled=false}
+$('calc').addEventListener('click',()=>{for(const[id,k]of Object.entries(BODY))if(id[0]==='g'){const el=$(id);S.profile[k]=el.type==='number'?(el.value.trim()===''?'':num(el.value)):el.value}saveProfile();fillBody();
+ const P=makePlan();showPlan(P);$('planOut').scrollIntoView({block:'start',behavior:'smooth'})});
 
 /* ---------- tabs ---------- */
 function go(t,push){if(!document.querySelector(`[data-tab="${t}"]`))t='today';const was=S.tab;S.tab=t;document.body.dataset.tab=t;
@@ -1072,6 +1753,59 @@ function go(t,push){if(!document.querySelector(`[data-tab="${t}"]`))t='today';co
  if(was&&was!==t&&!(was==='log'&&t==='food'||was==='food'&&t==='log'))scrollTo(0,0);
  if(t==='log'&&!S.draft.length&&!S.mealPick)$('meal').value=curMeal();S.mealPick=null;}
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
+/* ---------- 新手教程 ---------- */
+const TOUR=[
+ {tab:'today',t:'欢迎来到食记',d:'这是一个记录每天吃了什么的小工具：热量、蛋白质、碳水、脂肪都会帮你算好。花一分钟带你看看每个功能，点「继续」往下走。'},
+ {tab:'today',sel:'.ring',t:'今日热量圆环',d:'中间显示今天已经吃了多少、还能吃多少。圆环分成 4 段，每吃满一段，就会跳出一只小橘猫给你奖励。躺在圆环上的小橘猫，点它会动哦。'},
+ {tab:'today',sel:'#macros',t:'三大营养素',d:'蛋白质、碳水、脂肪各有一条进度条，下面的小条是纤维、糖和盐。糖和盐超标时会变成黄色提醒你。'},
+ {tab:'today',sel:'#camBtn',t:'拍照识别',d:'对着饭菜拍一张，AI 会认出是什么并估算营养。拍包装食品时，它还会上网查这个产品真实的营养成分表。'},
+ {tab:'today',sel:'#yard',t:'矮脚猫小院',d:'这里住着一只矮脚猫。它会自己溜达、钻进猫窝。点右上角的羽毛拿起逗猫棒，手指划一划，它就会追着扑。'},
+ {tab:'today',sel:'#meals',t:'按餐记录',d:'早餐、午餐、晚餐和加餐分开记。点每一餐右边的 + 就能往这一餐里加食物，点 × 删除，删错了可以撤销。'},
+ {tab:'today',sel:'#waterCard',t:'喝水',d:'每喝一杯（250 毫升）就点一下杯子。每次点，都会有一只小橘猫从水里爬出来。'},
+ {tab:'log',sel:'section[data-tab=log] .grid2 > div',t:'记录',d:'直接打字或者用语音说「中午吃了一碗牛肉面和一个鸡蛋」，AI 会自动拆分并算好营养，确认后保存就行。也可以手动填写。'},
+ {tab:'cook',sel:'#ingForm',t:'做菜',d:'把家里有的食材加进来，AI 会根据你的目标推荐能做的菜，还会告诉你每道菜的营养。'},
+ {tab:'train',sel:'section[data-tab=train] .card',t:'运动补给',d:'说一句「今天健身练了一个半小时」，时长会自动填好。AI 会根据消耗给你一份补充方案：该补多少碳水和蛋白质、吃什么。'},
+ {tab:'goals',sel:'section[data-tab=goals] .card',t:'我的',d:'在这里填上你的名字，首页就会跟你打招呼。还能制定增肌或减脂计划：填好现在的体重、目标体重和每周练多久，就会算出每天吃多少、大概几周能达到。'},
+ {tab:'today',t:'准备好啦！',d:'现在就去记下今天的第一餐吧。想再看一遍教程，可以去「我的」页面点「重看新手教程」。'}];
+let tourI=0,tourEl=null;
+function tourShow(){const st=TOUR[tourI];go(st.tab);const el=st.sel&&[...document.querySelectorAll(st.sel)].find(x=>x.getClientRects().length&&x.offsetHeight>20);
+ if(el)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ setTimeout(()=>{if(!tourEl)return;const hole=tourEl.querySelector('.hole'),tc=tourEl.querySelector('.tc'),last=tourI===TOUR.length-1;
+  tc.querySelector('h3').textContent=st.t;tc.querySelector('p').textContent=st.d;tc.querySelector('small').textContent=`${tourI+1} / ${TOUR.length}`;
+  tc.querySelector('.nx').textContent=last?'开始使用':'继续';tc.querySelector('.sk').hidden=last;tc.querySelector('.bk').hidden=tourI===0;
+  const H=innerHeight;let ch=tc.offsetHeight;
+  if(el){const r=el.getBoundingClientRect(),pad=8;hole.className='hole';Object.assign(hole.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+   const below=r.bottom+pad+14,above=r.top-pad-14-ch;tc.style.top=(below+ch<H-10?below:above>10?above:Math.max(10,H-ch-90))+'px'}
+  else{hole.className='hole none';hole.removeAttribute('style');tc.style.top=Math.max(20,(H-ch)/2)+'px'}
+  tc.querySelector('.nx').focus({preventScroll:true})},el?380:30)}
+function tourEnd(){tourEl?.remove();tourEl=null;try{localStorage.setItem('shiji-tour','1')}catch(e){};go('today');scrollTo(0,0)}
+function tourStart(){if(tourEl)return;try{localStorage.setItem('shiji-tour','1')}catch(e){}if(S.profile&&!S.profile.tourSeen){S.profile.tourSeen=1;if(S.mode==='cloud')saveProfile()}tourI=0;tourEl=document.createElement('div');tourEl.id='tour';tourEl.setAttribute('role','dialog');tourEl.setAttribute('aria-modal','true');tourEl.setAttribute('aria-label','新手教程');
+ tourEl.innerHTML='<div class="hole none"></div><div class="tc" aria-live="polite"><h3></h3><p></p><div class="tf"><small></small><button class="ghost sk">跳过</button><button class="ghost bk">上一步</button><button class="red nx">继续</button></div></div>';
+ document.body.append(tourEl);
+ tourEl.querySelector('.nx').onclick=()=>{if(tourI>=TOUR.length-1)return tourEnd();tourI++;tourShow()};
+ tourEl.querySelector('.bk').onclick=()=>{if(tourI>0){tourI--;tourShow()}};
+ tourEl.querySelector('.sk').onclick=tourEnd;
+ tourEl.addEventListener('keydown',e=>{if(e.key==='Escape')tourEnd()});
+ tourShow()}
+addEventListener('resize',()=>{if(tourEl)tourShow()});
+$('tourAgain').addEventListener('click',tourStart);
+/* ---------- 备份码 ---------- */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64=t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u};
+async function pipe(u,T){const st=new Blob([u]).stream().pipeThrough(new T('deflate-raw'));return new Uint8Array(await new Response(st).arrayBuffer())}
+async function makeCode(){const raw=new TextEncoder().encode(JSON.stringify({v:1,days:S.days,acts:S.acts,water:S.water,profile:S.profile}));
+ if(window.CompressionStream){try{return 'SJ1-'+b64(await pipe(raw,CompressionStream))}catch(e){}}return 'SJ0-'+b64(raw)}
+async function readCode(c){c=c.replace(/\s+/g,'');const m=/^SJ([01])-([A-Za-z0-9_-]+)$/.exec(c);if(!m)throw 0;let u=unb64(m[2]);if(m[1]==='1'){if(!window.DecompressionStream)throw 0;u=await pipe(u,DecompressionStream)}
+ const j=JSON.parse(new TextDecoder().decode(u));if(!j||typeof j!=='object'||typeof j.days!=='object')throw 0;return j}
+$('bkMake').addEventListener('click',async()=>{const c=await makeCode();const t=$('bkCode');t.value=c;t.hidden=false;$('bkCopyRow').hidden=false;t.focus();t.select();toast('备份码已生成，复制下来存好')});
+$('bkCopy').addEventListener('click',async()=>{const t=$('bkCode');try{await navigator.clipboard.writeText(t.value);toast('已复制备份码')}catch(e){t.focus();t.select();toast('请长按选中后复制')}});
+$('bkLoad').addEventListener('click',async()=>{let j;try{j=await readCode($('bkIn').value)}catch(e){return toast('备份码不对，检查一下是不是完整复制了')}
+ const n=Object.values(j.days||{}).reduce((a,x)=>a+(Array.isArray(x)?x.length:0),0);
+ S.days=j.days||{};S.acts=j.acts||{};S.water=j.water||{};if(j.profile&&typeof j.profile==='object')S.profile={goals:{...DEF,...(j.profile.goals||{})},pantry:Array.isArray(j.profile.pantry)?j.profile.pantry:[],...pickBody(j.profile),theme:j.profile.theme};
+ saveLocal();$('bkIn').value='';renderDay();renderGoals();renderPantry();renderActs();fillBody();applyTheme();toast(`已恢复 ${n} 条饮食记录`)});
+
+$('langSel').value=LANG;$('langSel').addEventListener('change',e=>{try{localStorage.setItem('shiji-lang',e.target.value)}catch(_){}location.reload()});
+
 
 /* ---------- boot ---------- */
 function start(d){
@@ -1079,6 +1813,7 @@ function start(d){
  if(d&&typeof d.desc==='string')$('desc').value=d.desc;
  applyTheme();
  renderDay();renderGoals();renderPantry();renderDraft();renderActs();fillBody();if(lastRecipes.length)renderRecipes();go(location.hash.slice(1)||d?.tab||'today');
+ setTimeout(()=>{let seen=false;try{seen=!!localStorage.getItem('shiji-tour')}catch(e){}if(!seen&&!S.profile.tourSeen)tourStart()},700);
  initCloud();initAI();initDic();
 }
 window.claude?.hot?.snapshot?.(()=>({tab:S.tab,draft:S.draft,note:S.draftNote||'',desc:$('desc').value}));
