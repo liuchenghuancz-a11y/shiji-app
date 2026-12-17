@@ -532,6 +532,7 @@ body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .
 <script>
 if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 const I18N={
+"中间显示今天已经吃了多少、还能吃多少。好好吃饭的话，说不定会有小惊喜。躺在圆环上的小橘猫，点它会动哦。":["The middle shows how much you've eaten today and how much is left. Eat well and there may be a little surprise. Tap the cat lying on the ring and it will move.","Uprostřed vidíš, kolik jsi dnes snědl(a) a kolik ještě můžeš. Když budeš jíst dobře, možná přijde malé překvapení. Klepni na kočku na kruhu a pohne se."],
 "点每一餐右边的":["Tap the","Klepni na"],
 "样":["items","položek"],
 "点一餐的名字，可以展开或收起里面的食物。早餐、午餐、晚餐和加餐分开记。":["Tap a meal's name to show or hide its foods. Breakfast, lunch, dinner and snacks are logged separately.","Klepnutím na název jídla zobrazíš nebo skryješ jeho položky. Snídaně, oběd, večeře a svačiny se zapisují zvlášť."],
@@ -1290,12 +1291,9 @@ const dayEntries=d=>S.days[d]||[];
 
 /* ---------- segmented ring + kitty rewards ---------- */
 function drawRing(f){
- const C=2*Math.PI*86,G=10,Q=C/4,seg=Q-G,p=Math.max(0,f)*C,over=f>1;
- let h='';
- for(let i=0;i<4;i++){const st=i*Q+G/2,len=Math.max(0,Math.min(seg,p-i*Q)),done=len>=seg-0.01;
-  h+=`<circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="16" stroke-dasharray="${seg} ${C}" stroke-dashoffset="${-st}"/>`;
-  if(len>0)h+=`<circle cx="100" cy="100" r="86" fill="none" stroke="${over?'#f5b400':'#fff'}" stroke-width="${done?18:16}" stroke-dasharray="${len} ${C}" stroke-dashoffset="${-st}"/>`;
- }
+ const C=2*Math.PI*86,p=Math.min(Math.max(0,f),1)*C,over=f>1;
+ let h=`<circle cx="100" cy="100" r="86" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="16"/>`;
+ if(p>0)h+=`<circle cx="100" cy="100" r="86" fill="none" stroke="${over?'#f5b400':'#fff'}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${p>=C-0.5?C+' 0':p+' '+C}"/>`;
  $('ringSvg').innerHTML=h;
 }
 function quarters(d){const g=S.profile.goals,burned=(S.acts[d]||[]).reduce((a,x)=>a+num(x.kcal),0),b=num(g.kcal)+burned,k=sum(dayEntries(d)).kcal;return Math.min(4,Math.floor(k/(b||1)*4+1e-9))}
@@ -1890,7 +1888,7 @@ addEventListener('hashchange',()=>go(location.hash.slice(1)));
 /* ---------- 新手教程 ---------- */
 const TOUR=[
  {tab:'today',t:'欢迎来到食记',d:'这是一个记录每天吃了什么的小工具：热量、蛋白质、碳水、脂肪都会帮你算好。花一分钟带你看看每个功能，点「继续」往下走。'},
- {tab:'today',sel:'.ring',t:'今日热量圆环',d:'中间显示今天已经吃了多少、还能吃多少。圆环分成 4 段，每吃满一段，就会跳出一只小橘猫给你奖励。躺在圆环上的小橘猫，点它会动哦。'},
+ {tab:'today',sel:'.ring',t:'今日热量圆环',d:'中间显示今天已经吃了多少、还能吃多少。好好吃饭的话，说不定会有小惊喜。躺在圆环上的小橘猫，点它会动哦。'},
  {tab:'today',sel:'#macros',t:'三大营养素',d:'蛋白质、碳水、脂肪各有一条进度条，下面的小条是纤维、糖和盐。糖和盐超标时会变成黄色提醒你。'},
  {tab:'today',sel:'#camBtn',t:'拍照识别',d:'对着饭菜拍一张，AI 会认出是什么并估算营养。拍包装食品时，它还会上网查这个产品真实的营养成分表。'},
  {tab:'today',sel:'#yard',t:'矮脚猫小院',d:'这里住着一只矮脚猫。它会自己溜达、钻进猫窝。点右上角的羽毛拿起逗猫棒，手指划一划，它就会追着扑。'},
