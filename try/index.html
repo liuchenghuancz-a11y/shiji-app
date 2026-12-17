@@ -113,7 +113,14 @@ details.card.more>summary{color:var(--ink)}
 .macros{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .mac .h{flex-direction:column;gap:0}
 .more3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px}.sm .h{display:flex;justify-content:space-between;gap:4px;font-size:12px;opacity:.92;white-space:nowrap}.sm .h b{font-size:13px}.sm .bar{height:5px;margin-top:4px}
-#meals{display:grid;gap:10px}
+#meals{display:grid;gap:10px;margin-top:10px}
+.mealsbox{margin-bottom:16px}
+.mealsbox>summary{list-style:none;display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 18px;min-height:56px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mealsbox>summary::-webkit-details-marker{display:none}
+.mealsbox .mbt{flex:1;min-width:0;display:flex;flex-direction:column}.mealsbox .mbt b{font-size:18px}.mealsbox .mbt small{color:var(--mute);font-size:14px}
+.mealsbox .chev{flex:0 0 auto;color:var(--mute);transition:transform .2s ease}.mealsbox[open] .chev{transform:rotate(180deg)}
+.mealsbox>summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mealsbox .chev{transition:none}}
 .mc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 8px 6px 16px}
 .mc .mh{display:flex;align-items:center;gap:10px;min-height:52px}
 .mc .mh b{font-size:17px}
@@ -360,7 +367,8 @@ body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .
    <div>
     <h2 id="dayTitle" style="display:none">今天吃了什么</h2>
     <p class="lead" id="daySum"></p>
-    <div id="meals"></div>
+    <details id="mealsBox" class="mealsbox"><summary><span class="mbt"><b id="mealsTitle">今天的三餐</b><small id="mealsSum"></small></span><svg class="chev" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <div id="meals"></div></details>
     <div class="water card" id="waterCard">
      <div class="wh"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z" fill="#3b8ee8"/></svg><b>喝水</b><span class="sp"></span><button class="add blue" id="wPlus" aria-label="加一杯水"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>
      <div class="wl"><b id="wNow">0.00 L</b><span id="wGoal">/ 2.5 L</span><div class="wb"><i id="wBar"></i></div></div>
@@ -527,6 +535,13 @@ body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .
 <script>
 if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
 const I18N={
+"今天的三餐":["Today's meals","Dnešní jídla"],
+"的三餐":["meals","jídla"],
+"餐":["meals","jídla"],
+"样":["items","položek"],
+"点开查看或添加":["tap to view or add","klepni pro zobrazení nebo přidání"],
+"还没记录，点开添加":["Nothing yet, tap to add","Zatím nic, klepni a přidej"],
+"点这一栏可以展开或收起。早餐、午餐、晚餐和加餐分开记，点每一餐右边的":["Tap this bar to open or close it. Breakfast, lunch, dinner and snacks are logged separately; tap the","Klepnutím na tento pruh ho otevřeš nebo zavřeš. Snídaně, oběd, večeře a svačiny se zapisují zvlášť; klepni na"],
 "功能是付费功能，暂时不开放。":["features are paid and not available yet.","funkce jsou placené a zatím nejsou dostupné."],
 "拍照识别、":["Photo recognition,","Rozpoznání z fotky,"],
 "记录、做菜推荐、运动补给方案、":["logging, recipe ideas, post-workout plans,","zápis, návrhy receptů, plán po tréninku,"],
@@ -1447,7 +1462,8 @@ function renderDay(){
  $('macros').innerHTML=NK.slice(0,3).map(([k,n,u])=>{const v=t[k],gg=num(g[k])||1,w=Math.min(v/gg*100,100);
   return `<div class="mac"><div class="h"><span>${n}</span><span><b>${r0(v)}</b> / ${r0(gg)}${u}</span></div><div class="bar"><i class="${v>gg&&k!=='protein'&&k!=='fiber'?'over':''}" style="width:${w}%"></i></div></div>`}).join('')+`<div class="more3" style="grid-column:1/-1">${NK.slice(3).map(([k,n,u])=>{const v=t[k],gg=num(g[k])||1,w=Math.min(v/gg*100,100);return `<div class="sm"><div class="h"><span>${n==='膳食纤维'?'纤维':n}</span><span><b>${k==='salt'?r1(v):r0(v)}</b>/${r1(gg)}${u}</span></div><div class="bar"><i class="${v>gg&&k!=='fiber'?'over':''}" style="width:${w}%"></i></div></div>`}).join('')}</div>`;
  $('dayTitle').textContent=label+'吃了什么';
- $('daySum').textContent=list.length?'':'还没有记录。拍张照或点「记一餐」开始吧。';
+ $('daySum').textContent='';
+ {const used=MEALS.filter(m=>list.some(e=>mealOf(e)===m)).length;$('mealsTitle').textContent=label+'的三餐';$('mealsSum').textContent=list.length?`${used} 餐 · ${list.length} 样 · ${r0(t.kcal)} 千卡 · 点开查看或添加`:'还没记录，点开添加';}
  $('meals').innerHTML=MEALS.map(m=>{const its=list.filter(e=>mealOf(e)===m),s=sum(its);
   return `<div class="mc"><div class="mh"><i class="md" style="background:${MEAL_IC[m]}"></i><b>${m}</b><span>${its.length?r0(s.kcal)+' 千卡':''}</span><button class="add" data-addm="${m}" aria-label="给${m}添加食物"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div>${its.map(e=>`<div class="it"><div><div class="n">${esc(e.name)}</div><div class="s">${e.amount?esc(e.amount)+' · ':''}蛋白 ${r1(e.protein)}g</div></div><div class="k">${r0(e.kcal)}</div><button class="x" data-del="${esc(e.id)}" aria-label="删除 ${esc(e.name)}">×</button></div>`).join('')}</div>`}).join('');
  renderWater();
@@ -1608,6 +1624,7 @@ function mkOpen(i){const p=MK.p[i],por=[];
 for(const[c,l]of MK_CATS){if(c!=='all'&&!MK.p.some(p=>p[5]===MK.c.indexOf(c)))continue;const b=document.createElement('button');b.type='button';b.className='chip mkc';b.textContent=l;b.setAttribute('aria-pressed',c===mkCat);
  b.addEventListener('click',()=>{mkCat=c;for(const x of $('mkCats').children)x.setAttribute('aria-pressed',x===b);mkRender()});$('mkCats').append(b)}
 $('mkQ').addEventListener('input',mkRender);mkRender();
+{const mb=$('mealsBox');try{mb.open=localStorage.getItem('shiji-meals-open')==='1'}catch(e){}mb.addEventListener('toggle',()=>{try{localStorage.setItem('shiji-meals-open',mb.open?'1':'0')}catch(e){}})}
 /* ---------- 扫条码：拍包装上的条码，在商品库里找 ---------- */
 const MK_CODE=new Map();MK.p.forEach((p,i)=>MK_CODE.set(String(p[14]),i));
 function mkFindCode(c){c=String(c).replace(/\D/g,'');for(const k of[c,c.replace(/^0+/,''),'0'+c,'00'+c]){if(MK_CODE.has(k))return MK_CODE.get(k)}return -1}
@@ -1882,7 +1899,7 @@ const TOUR=[
  {tab:'today',sel:'#macros',t:'三大营养素',d:'蛋白质、碳水、脂肪各有一条进度条，下面的小条是纤维、糖和盐。糖和盐超标时会变成黄色提醒你。'},
  {tab:'today',sel:'#camBtn',t:'拍照识别',d:'对着饭菜拍一张，AI 会认出是什么并估算营养。拍包装食品时，它还会上网查这个产品真实的营养成分表。'},
  {tab:'today',sel:'#yard',t:'矮脚猫小院',d:'这里住着一只矮脚猫。它会自己溜达、钻进猫窝。点右上角的羽毛拿起逗猫棒，手指划一划，它就会追着扑。'},
- {tab:'today',sel:'#meals',t:'按餐记录',d:'早餐、午餐、晚餐和加餐分开记。点每一餐右边的 + 就能往这一餐里加食物，点 × 删除，删错了可以撤销。'},
+ {tab:'today',sel:'#mealsBox',t:'按餐记录',d:'点这一栏可以展开或收起。早餐、午餐、晚餐和加餐分开记，点每一餐右边的 + 就能往这一餐里加食物，点 × 删除，删错了可以撤销。'},
  {tab:'today',sel:'#waterCard',t:'喝水',d:'每喝一杯（250 毫升）就点一下杯子。每次点，都会有一只小橘猫从水里爬出来。'},
  {tab:'log',sel:'section[data-tab=log] .grid2 > div',t:'记录',d:'直接打字或者用语音说「中午吃了一碗牛肉面和一个鸡蛋」，AI 会自动拆分并算好营养，确认后保存就行。也可以手动填写。'},
  {tab:'cook',sel:'#ingForm',t:'做菜',d:'把家里有的食材加进来，AI 会根据你的目标推荐能做的菜，还会告诉你每道菜的营养。'},
