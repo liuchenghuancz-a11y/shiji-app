@@ -466,6 +466,7 @@ body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .
  <section data-tab="goals">
   <h2>我的</h2>
   <div class="card" style="margin-bottom:16px"><label for="pName" style="font-weight:700">我的名字</label><input id="pName" type="text" maxlength="12" autocomplete="nickname" placeholder="首页会用这个名字跟你打招呼" style="margin-top:8px;width:100%"></div>
+  <div class="card" id="aiCodeCard" hidden style="margin-bottom:16px"><label for="aiCode" style="font-weight:700">AI 使用码</label><p class="note" style="margin:4px 0 8px">填上管理员给你的使用码，就能用拍照识别、AI 记录和做菜推荐。</p><div class="row" style="gap:8px"><input id="aiCode" type="text" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="比如 7V5JDP" style="flex:1;min-width:0"><button id="aiCodeSave" class="red">保存</button></div><p class="note" id="aiCodeMsg" style="margin:6px 0 0" aria-live="polite"></p></div>
   <div class="card" style="margin-bottom:16px"><label for="pCity" style="font-weight:700">我住在</label><p class="note" style="margin:4px 0 0">拍照识别和查食物时，会优先找当地的菜和超市里卖的商品。</p><input id="pCity" type="text" maxlength="30" autocomplete="address-level2" placeholder="布拉格" style="margin-top:8px;width:100%"></div>
   <div class="grid2">
    <div class="card">
@@ -530,8 +531,29 @@ body.noai .aimsg{display:block}.aimsg .ai-in{display:none}body.signedin .aimsg .
 `)}return r.toString()},e})(),X=Tr;var Pr=(function(){var e=function(t,r){return e=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(n,o){n.__proto__=o}||function(n,o){for(var i in o)o.hasOwnProperty(i)&&(n[i]=o[i])},e(t,r)};return function(t,r){e(t,r);function n(){this.constructor=t}t.prototype=r===null?Object.create(r):(n.prototype=r.prototype,new n)}})(),Ur=(function(e){Pr(t,e);function t(r){var n=e.call(this,r.getWidth(),r.getHeight())||this;return n.delegate=r,n}return t.prototype.getRow=function(r,n){for(var o=this.delegate.getRow(r,n),i=this.getWidth(),a=0;a<i;a++)o[a]=255-(o[a]&255);return o},t.prototype.getMatrix=function(){for(var r=this.delegate.getMatrix(),n=this.getWidth()*this.getHeight(),o=new Uint8ClampedArray(n),i=0;i<n;i++)o[i]=255-(r[i]&255);return o},t.prototype.isCropSupported=function(){return this.delegate.isCropSupported()},t.prototype.crop=function(r,n,o,i){return new t(this.delegate.crop(r,n,o,i))},t.prototype.isRotateSupported=function(){return this.delegate.isRotateSupported()},t.prototype.invert=function(){return this.delegate},t.prototype.rotateCounterClockwise=function(){return new t(this.delegate.rotateCounterClockwise())},t.prototype.rotateCounterClockwise45=function(){return new t(this.delegate.rotateCounterClockwise45())},t})(X),yt=Ur;var Mr=(function(){var e=function(t,r){return e=Object.setPrototypeOf||{__proto__:[]}instanceof Array&&function(n,o){n.__proto__=o}||function(n,o){for(var i in o)o.hasOwnProperty(i)&&(n[i]=o[i])},e(t,r)};return function(t,r){e(t,r);function n(){this.constructor=t}t.prototype=r===null?Object.create(r):(n.prototype=r.prototype,new n)}})(),Fr=(function(e){Mr(t,e);function t(r,n,o,i,a,f,u){var s=e.call(this,n,o)||this;if(s.dataWidth=i,s.dataHeight=a,s.left=f,s.top=u,r.BYTES_PER_ELEMENT===4){for(var h=n*o,c=new Uint8ClampedArray(h),l=0;l<h;l++){var v=r[l],p=v>>16&255,d=v>>7&510,_=v&255;c[l]=(p+d+_)/4&255}s.luminances=c}else s.luminances=r;if(i===void 0&&(s.dataWidth=n),a===void 0&&(s.dataHeight=o),f===void 0&&(s.left=0),u===void 0&&(s.top=0),s.left+n>s.dataWidth||s.top+o>s.dataHeight)throw new w("Crop rectangle does not fit within image data.");return s}return t.prototype.getRow=function(r,n){if(r<0||r>=this.getHeight())throw new w("Requested row is outside the image: "+r);var o=this.getWidth();(n==null||n.length<o)&&(n=new Uint8ClampedArray(o));var i=(r+this.top)*this.dataWidth+this.left;return R.arraycopy(this.luminances,i,n,0,o),n},t.prototype.getMatrix=function(){var r=this.getWidth(),n=this.getHeight();if(r===this.dataWidth&&n===this.dataHeight)return this.luminances;var o=r*n,i=new Uint8ClampedArray(o),a=this.top*this.dataWidth+this.left;if(r===this.dataWidth)return R.arraycopy(this.luminances,a,i,0,o),i;for(var f=0;f<n;f++){var u=f*r;R.arraycopy(this.luminances,a,i,u,r),a+=this.dataWidth}return i},t.prototype.isCropSupported=function(){return!0},t.prototype.crop=function(r,n,o,i){return new t(this.luminances,o,i,this.dataWidth,this.dataHeight,this.left+r,this.top+n)},t.prototype.invert=function(){return new yt(this)},t})(X),At=Fr;window.ZXB={MultiFormatUPCEANReader:dt,BinaryBitmap:_t,HybridBinarizer:St,RGBLuminanceSource:At,DecodeHintType:x,BarcodeFormat:A};})();
 </script>
 <script>
-if(/github\.io$/.test(location.hostname))document.body.classList.add('standalone');
+if(/^https?:$/.test(location.protocol)&&!/(^|\.)(claude\.ai|claudeusercontent\.com|anthropic\.com)$/.test(location.hostname))document.body.classList.add('standalone');
 const I18N={
+"使用码":["access code","přístupový kód"],
+"保存":["Save","Uložit"],
+"填上管理员给你的使用码，就能用拍照识别、":["Enter the code you were given to use photo recognition,","Zadej kód, který jsi dostal(a), a můžeš používat rozpoznání z fotky,"],
+"记录和做菜推荐。":["logging and recipe ideas.","zápis a návrhy receptů."],
+"比如":["e.g.","např."],
+"先填上":["First enter your","Nejdřív zadej"],
+"先在「我的」里填":["In Me, enter your","V sekci Já zadej"],
+"使用码不对，请检查一下":["That code isn't right, please check it","Kód nesedí, zkontroluj ho prosím"],
+"这个使用码已经被关闭":["This code has been turned off","Tento kód byl vypnut"],
+"今天的":["Today's","Dnešní"],
+"次数用完了，明天再来":["quota is used up, try again tomorrow","limit je vyčerpaný, zkus to zítra"],
+"连不上网络，稍后再试":["No connection, try again later","Žádné připojení, zkus to později"],
+"这个网址没有":["This address has no","Tato adresa nemá"],
+"后台，请用":["backend, please open the","backend, otevři odkaz na"],
+"的网址打开":["link",""],
+"这张照片读不出来，换一张试试":["Can't read this photo, try another","Tuhle fotku nejde přečíst, zkus jinou"],
+"已填好使用码，可以使用":["Code saved, you can now use","Kód uložen, teď můžeš používat"],
+"还没填使用码，":["No code yet,","Zatím žádný kód,"],
+"功能用不了":["features are off","funkce nejsou dostupné"],
+"已保存，可以使用":["Saved, you can now use","Uloženo, teď můžeš používat"],
+"已清空使用码":["Code cleared","Kód smazán"],
 "中间显示今天已经吃了多少、还能吃多少。好好吃饭的话，说不定会有小惊喜。躺在圆环上的小橘猫，点它会动哦。":["The middle shows how much you've eaten today and how much is left. Eat well and there may be a little surprise. Tap the cat lying on the ring and it will move.","Uprostřed vidíš, kolik jsi dnes snědl(a) a kolik ještě můžeš. Když budeš jíst dobře, možná přijde malé překvapení. Klepni na kočku na kruhu a pohne se."],
 "点每一餐右边的":["Tap the","Klepni na"],
 "样":["items","položek"],
@@ -1262,8 +1284,39 @@ function adminPanel(){
 }
 /* ---------- AI ---------- */
 function diag(c){const e=$('aiDiag');if(e)e.textContent=e.textContent?e.textContent+'·'+c:c}
-async function waitClaude(){for(let i=0;i<20&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,250));return !!window.claude?.use}
+async function waitClaude(){if(document.body.classList.contains('standalone'))return !!window.claude?.use;for(let i=0;i<20&&!window.claude?.use;i++)await new Promise(r=>setTimeout(r,250));return !!window.claude?.use}
+/* ---------- 独立网址的 AI：走自己的后台 /api/ai，用使用码 ---------- */
+const AIC_KEY='shiji-aicode';
+function imgToData(b){return new Promise((ok,no)=>{const u=URL.createObjectURL(b),im=new Image();
+ im.onload=()=>{const s=Math.min(1,1568/Math.max(im.naturalWidth,im.naturalHeight));const c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*s));c.height=Math.max(1,Math.round(im.naturalHeight*s));c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL('image/jpeg',.85))};
+ im.onerror=()=>{URL.revokeObjectURL(u);no({message:'这张照片读不出来，换一张试试'})};im.src=u})}
+function needCode(msg){$('aiCodeMsg').textContent=msg;go('goals');setTimeout(()=>{$('aiCodeCard').scrollIntoView({block:'center',behavior:'smooth'});$('aiCode').focus()},200)}
+const remoteAI={
+ async limits(){return{images:true,webSearch:true}},
+ async json(prompt,opts={}){
+  const code=localStorage.getItem(AIC_KEY)||'';
+  if(!code){needCode('先填上 AI 使用码');throw{message:'先在「我的」里填 AI 使用码'}}
+  const images=[];for(const b of(opts.images||[]))images.push(typeof b==='string'?b:await imgToData(b));
+  let r,j={};
+  try{r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,prompt,images,webSearch:!!opts.webSearch})})}
+  catch(e){throw{message:'连不上网络，稍后再试'}}
+  try{j=await r.json()}catch(e){}
+  if(r.ok&&j&&'data'in j)return j.data;
+  if(r.status===404&&!j.error)throw{message:'这个网址没有 AI 后台，请用 Vercel 的网址打开'};
+  if(j.reason==='no_code'||j.reason==='bad_code'){needCode('使用码不对，请检查一下');throw{message:'使用码不对，请检查一下'}}
+  if(j.reason==='off'){needCode('这个使用码已经被关闭');throw{message:'这个使用码已经被关闭'}}
+  if(j.reason==='daily')throw{message:'今天的 AI 次数用完了，明天再来'};
+  throw{message:j.error||'AI 请求失败'};
+ }
+};
+function initCodeCard(){
+ $('aiCodeCard').hidden=false;$('aiCode').value=localStorage.getItem(AIC_KEY)||'';
+ $('aiCodeMsg').textContent=$('aiCode').value?'已填好使用码，可以使用 AI':'还没填使用码，AI 功能用不了';
+ $('aiCodeSave').addEventListener('click',()=>{const v=$('aiCode').value.trim();if(v)localStorage.setItem(AIC_KEY,v);else localStorage.removeItem(AIC_KEY);
+  $('aiCodeMsg').textContent=v?'已保存，可以使用 AI':'已清空使用码';toast(v?'已保存，可以使用 AI':'已清空使用码')});
+}
 async function initAI(){
+ if(document.body.classList.contains('standalone')&&!window.claude?.use){AI=remoteAI;lim=await AI.limits();$('wsWrap').style.display='block';initCodeCard();return}
  if(!(await waitClaude())){document.body.classList.add('noai');return}
  try{AI=await claude.use('sample')}catch(e){AI=null}
  if(!AI){document.body.classList.add('noai');diag('E5');if(S.mode==='cloud')document.body.classList.add('signedin');return}
@@ -1756,8 +1809,17 @@ $('tOut').addEventListener('click',e=>{const b=e.target.closest('[data-po]');if(
 
 /* ---------- dictation ---------- */
 let DIC=null,micT=null;
+function webDictation(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return null;
+ let fin=()=>{},par=()=>{},st=()=>{},rec=null,on=false;
+ return{onFinal(f){fin=f},onPartial(f){par=f},onState(f){st=f},active(){return on},async stop(){try{rec&&rec.stop()}catch(e){}},
+  async start(){rec=new SR();rec.lang=LANG==='en'?'en-US':LANG==='cs'?'cs-CZ':'zh-CN';rec.interimResults=true;rec.continuous=true;
+   rec.onstart=()=>{on=true;st({state:'listening'})};
+   rec.onresult=e=>{let t='';for(let i=e.resultIndex;i<e.results.length;i++){const r=e.results[i];if(r.isFinal)fin({text:r[0].transcript});else t+=r[0].transcript}par({text:t})};
+   rec.onerror=e=>{on=false;st({state:'idle',reason:e.error==='not-allowed'||e.error==='service-not-allowed'?'not_granted':e.error==='no-speech'||e.error==='aborted'?'':'upstream_error'})};
+   rec.onend=()=>{if(on){on=false;st({state:'idle'})}};
+   try{rec.start()}catch(e){st({state:'idle',reason:'upstream_error'})}}}}
 async function initDic(){
- if(!window.claude?.use)return;try{DIC=await claude.use('dictation')}catch(e){DIC=null}
+ if(window.claude?.use){try{DIC=await claude.use('dictation')}catch(e){DIC=null}}else DIC=webDictation();
  if(!DIC)return;document.body.classList.add('hasmic');
  DIC.onFinal(({text})=>{const f=$(micT);if(!f||!text)return;f.value=f.value?f.value+text:text.trimStart();f.dispatchEvent(new Event('input',{bubbles:true}))});
  DIC.onPartial(({text})=>{const p=$('mp-'+micT);if(p)p.textContent=text});
