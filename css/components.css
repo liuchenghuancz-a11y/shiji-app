@@ -1,0 +1,26 @@
+/* Cards, recipes, nutrition facts, spinner, toast, AI notices */
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.recipes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:18px}
+.rc h4{font-size:21px;margin:0 0 4px}
+.rc .meta{font-size:14px;color:var(--mute)}
+.rc ol{padding-left:1.3em;margin:8px 0}
+.nut{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:10px 0}
+.nut b{font-size:16px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:1px}
+.big{font-size:clamp(40px,6vw,56px);font-weight:900;line-height:1}
+.fact{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:14px 0}
+.fact div{border-top:3px solid var(--line);padding-top:6px}
+.fact b{display:block;font-size:22px}
+.fact span{font-size:13px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+.busy{display:inline-flex;align-items:center;gap:8px;color:var(--mute)}
+.busy::before{content:"";width:16px;height:16px;border:2.5px solid var(--line);border-top-color:var(--red);border-radius:50%;animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.busy::before{animation:none}.bar i{transition:none}}
+.ai-txt{white-space:pre-wrap;background:var(--card);border-left:4px solid var(--green);padding:12px 16px;border-radius:8px;margin-top:12px}
+.photo{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.photo img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-weight:500;z-index:20;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw}
+.toast.on{opacity:1}
+.toast{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.src a{color:var(--green);margin-right:10px;font-size:14px}

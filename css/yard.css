@@ -1,0 +1,44 @@
+/* Munchkin cat yard, wand toy, status line */
+.yard{position:relative;flex:1 1 170px;height:104px;min-width:0;border-radius:16px;overflow:hidden;-webkit-user-select:none;user-select:none}
+.yard::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;background:rgba(255,255,255,.25);border-radius:2px}
+.yard.wandon{touch-action:none;cursor:none;background:rgba(255,255,255,.08)}
+.bed{position:absolute;right:4px;bottom:4px;width:76px;cursor:pointer;line-height:0;z-index:1}
+.bed svg{width:100%;height:auto}
+.bed .peek{opacity:0;transition:opacity .3s}
+.bed.occ .peek{opacity:1;animation:blink 3.2s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.bed .peek{transform-box:fill-box;transform-origin:center}
+.mk{position:absolute;left:0;bottom:3px;width:58px;z-index:2;transition:transform 1s linear}
+.mkf{transition:transform .2s}
+.mk.l .mkf{transform:scaleX(-1)}
+.mkb{line-height:0;cursor:pointer;transition:transform .35s,opacity .35s;transform-origin:50% 100%}
+.mkb svg{width:100%;height:auto;overflow:visible}
+.mk.in .mkb{transform:scale(.35) translateY(-10px);opacity:0}
+.mkb .lf,.mkb .lb,.mkb .tail,.mkb .head{transform-box:fill-box}
+.mkb .lf,.mkb .lb{transform-origin:50% 0}
+.mk.walk .lf{animation:lg .32s infinite alternate ease-in-out}
+.mk.walk .lb{animation:lg .32s infinite alternate-reverse ease-in-out}
+.mk.run .lf{animation-duration:.16s}.mk.run .lb{animation-duration:.16s}
+@keyframes lg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.mkb .tail{transform-origin:100% 100%;animation:sway 2.4s infinite ease-in-out alternate}
+@keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(12deg)}}
+.mk.walk .mkb{animation:bob .32s infinite alternate}
+@keyframes bob{to{transform:translateY(-1.5px)}}
+.mkb .ec{display:none}.mk.sleepy .ec{display:inline}.mk.sleepy .eo{display:none}
+.mk.groom .head{transform-origin:20% 80%;animation:groom .5s 4 alternate ease-in-out}
+@keyframes groom{to{transform:rotate(14deg)}}
+.mk.sit .mkb{transform:rotate(-12deg) translateY(1px)}
+.mk.pounce .mkb{animation:pounce .55s ease-out}
+@keyframes pounce{35%{transform:translateY(-34px) rotate(-18deg)}70%{transform:translateY(-6px) rotate(4deg)}100%{transform:none}}
+.mk.hop .mkb{animation:pounce .45s ease-out}
+.mkbub{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);background:#fff;color:#1d1a18;font-size:12px;font-weight:700;padding:3px 8px;border-radius:10px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.mkbub.on{opacity:1}
+.wand{position:absolute;left:0;top:0;width:0;height:0;display:none;z-index:3;pointer-events:none}
+.yard.wandon .wand{display:block}
+.wand .str{position:absolute;left:0;bottom:0;width:1.5px;background:rgba(255,255,255,.8);transform:translateX(-50%)}
+.wand .fe{position:absolute;left:-9px;top:-4px;width:18px;height:22px;border-radius:50% 50% 50% 50%/70% 70% 30% 30%;background:linear-gradient(#ff8fb1,#ffd34d);animation:fw .5s infinite alternate ease-in-out;transform-origin:50% 0}
+@keyframes fw{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+.wbtn{position:absolute;right:4px;top:4px;width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;z-index:4}
+.wbtn[aria-pressed=true]{background:#fff;color:var(--red)}
+@media(prefers-reduced-motion:reduce){.mk{transition-duration:.01s!important}.mk.walk .lf,.mk.walk .lb,.mkb .tail,.mk.walk .mkb,.wand .fe{animation:none}}
+.status{font-size:14px;opacity:.92;min-height:1.4em;padding-bottom:6px}

@@ -1,0 +1,12 @@
+/* Kitty reward overlay and confetti */
+.cat{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;padding-bottom:max(24px,env(safe-area-inset-bottom));background:rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+.cat.on{opacity:1;pointer-events:auto}
+.cat .box{display:flex;flex-direction:column;align-items:center;transform:translateY(120%);transition:transform .45s cubic-bezier(.2,1.4,.4,1)}
+.cat.on .box{transform:none}
+.cat .say{background:#fff;color:#1d1a18;border-radius:18px;padding:12px 18px;font-weight:700;font-size:18px;text-align:center;max-width:300px;box-shadow:0 6px 24px rgba(0,0,0,.18);position:relative;margin-bottom:6px}
+.cat .say small{display:block;font-weight:500;font-size:14px;color:#6d6560}
+.cat svg.kitty{width:170px;height:auto;animation:bob 1s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-8px) rotate(-3deg)}}
+.cat .cf{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+@media(prefers-reduced-motion:reduce){.cat .box{transition:none}.cat svg.kitty,.cat .cf{animation:none}.cat .cf{display:none}}

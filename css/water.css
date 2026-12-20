@@ -1,0 +1,25 @@
+/* Water tracker */
+.water{margin-top:12px;border-radius:20px;--wbg:light-dark(#eef1f5,#2a2f36);--wln:light-dark(#c9d2dc,#48505a)}
+.water .wh{display:flex;align-items:center;gap:8px}
+.water .wh b{font-size:17px;color:#3b8ee8}
+.water .sp{flex:1}
+.wl{display:flex;align-items:baseline;gap:8px;margin:10px 0 12px;color:#3b8ee8;flex-wrap:wrap}
+.wl b{font-size:30px;font-weight:900;font-variant-numeric:tabular-nums}
+.wl .wb{flex:1 1 120px;height:8px;background:light-dark(#e3eefb,#22344a);border-radius:99px;overflow:hidden;align-self:center}
+.wl .wb i{display:block;height:100%;background:#3b8ee8;border-radius:99px;transition:width .3s}
+.glasses{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.glasses button{background:none;padding:2px;min-height:48px;border-radius:10px;color:inherit;position:relative;overflow:visible}
+.gwrap{position:relative}
+.wbox{position:absolute;pointer-events:none;z-index:3}
+.wcat{position:absolute;left:50%;top:-6%;width:110%;margin-left:-55%;pointer-events:none;z-index:3;animation:wcat 2.2s cubic-bezier(.3,.7,.4,1) forwards}
+.wcat svg{width:100%;height:auto;display:block}
+.wdrop{position:absolute;width:6px;height:8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#3b8ee8;top:20%;left:50%;pointer-events:none;z-index:2;animation:wdrop .7s ease-out forwards}
+@keyframes wcat{0%{transform:translateY(60%) scale(.5);opacity:0}15%{transform:translateY(25%) scale(.8);opacity:1}35%{transform:translateY(10%) scale(.85) rotate(-6deg);opacity:1}55%{transform:translateY(-35%) scale(.95) rotate(5deg);opacity:1}80%{transform:translate(40%,-70%) rotate(14deg);opacity:1}100%{transform:translate(90%,-10%) rotate(20deg) scale(.8);opacity:0}}
+@keyframes wdrop{to{transform:translate(var(--dx),-26px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.wcat{animation:wcatfade 2.2s ease forwards}.wdrop{display:none}}
+@keyframes wcatfade{0%{opacity:0;transform:translateY(-30%)}15%,80%{opacity:1;transform:translateY(-30%)}100%{opacity:0;transform:translateY(-30%)}}
+.glasses svg{width:100%;max-width:40px;height:auto;display:block;margin:auto}
+.glasses .wf{transform-origin:50% 100%;transform:scaleY(0);transition:transform .3s}
+.glasses button.on .wf{transform:scaleY(1)}
+@media(prefers-reduced-motion:reduce){.glasses .wf,.wl .wb i{transition:none}}
+.camrow{align-items:flex-end}

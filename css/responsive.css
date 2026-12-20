@@ -1,0 +1,2 @@
+/* Small-screen overrides */
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);padding-bottom:20px}.macros{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 18px}.mac .h{font-size:14px}.mac .h b{font-size:17px}.ring{max-width:220px}.grid2{grid-template-columns:minmax(0,1fr)}}
