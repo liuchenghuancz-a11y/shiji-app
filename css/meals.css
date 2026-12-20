@@ -1,0 +1,25 @@
+/* Collapsible sections and meal cards */
+details.more{margin-top:14px}
+details.more>summary{cursor:pointer;color:var(--mute);font-weight:500;min-height:44px;display:flex;align-items:center;gap:6px;list-style:none}
+details.more>summary::-webkit-details-marker{display:none}
+details.more>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-left:4px;transition:transform .2s}
+details.more[open]>summary::after{transform:rotate(-135deg)}
+details.card.more>summary{color:var(--ink)}
+.status:empty{display:none}
+.macros{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.mac .h{flex-direction:column;gap:0}
+.more3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:4px}.sm .h{display:flex;justify-content:space-between;gap:4px;font-size:12px;opacity:.92;white-space:nowrap}.sm .h b{font-size:13px}.sm .bar{height:5px;margin-top:4px}
+#meals{display:grid;gap:10px}
+.mc{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 8px 6px 16px}
+.mc .mh{display:flex;align-items:center;gap:10px;min-height:52px}
+.mc .mh b{font-size:17px}
+.mc .mtog{flex:1;min-width:0;display:flex;align-items:center;gap:10px;background:transparent;color:var(--ink);border:0;padding:0;min-height:52px;text-align:left;font:inherit;cursor:pointer;border-radius:12px}
+.mc .mtog b{font-size:17px}.mc .mtog span{flex:1;color:var(--mute);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.mc .mtog .chev{flex:0 0 auto;color:var(--mute);transition:transform .2s ease}.mc .mtog[aria-expanded=true] .chev{transform:rotate(180deg)}
+.mc .mtog:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.mc .mtog .chev{transition:none}}
+.mc .mh span{flex:1;color:var(--mute);font-size:14px;text-align:right;font-variant-numeric:tabular-nums}
+.md{width:10px;height:10px;border-radius:50%;flex:none}
+.mc .it{border-bottom:0;border-top:1px solid var(--line);padding:8px 0;margin-right:4px}
+.add{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:color-mix(in srgb,var(--th) 15%,transparent);color:light-dark(var(--th),color-mix(in srgb,var(--th) 55%,#fff));display:grid;place-items:center;flex:none}
+.add.blue{background:#3b8ee8;color:#fff}

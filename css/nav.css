@@ -1,0 +1,38 @@
+/* Tabs, mini header, touch feedback, mobile bottom nav */
+/* tabs */
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px}
+nav a{display:flex;align-items:center;gap:8px;padding:14px 16px;color:var(--mute);text-decoration:none;font-weight:700;border-bottom:3px solid transparent;-webkit-tap-highlight-color:transparent}
+nav a svg{width:20px;height:20px}
+nav a.on{color:var(--ink);border-color:var(--red)}
+main.wrap{padding-top:24px;padding-bottom:60px}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin-bottom:18px}
+.seg a{padding:9px 20px;border-radius:999px;text-decoration:none;color:var(--mute);font-weight:700;min-height:40px;display:flex;align-items:center}
+.seg a.on{background:var(--red);color:#fff}
+.mini{display:none;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 0 6px;font-variant-numeric:tabular-nums}
+.mini b{font-size:30px;font-weight:900;line-height:1}
+.mini .mb{flex:1 1 160px;height:10px;background:rgba(255,255,255,.22);border-radius:99px;overflow:hidden}
+.mini .mb i{display:block;height:100%;background:#fff;border-radius:99px}
+.mini span{font-size:14px;opacity:.95}
+body:not([data-tab=today]) .hero{display:none}
+body:not([data-tab=today]) .mini{display:flex}
+.band{padding-top:env(safe-area-inset-top)}
+button,a,.chip{touch-action:manipulation}
+button:not(:disabled):active,.chip:active{transform:scale(.97)}
+button{transition:transform .1s,background-color .2s}
+b,.k,.big,.fact b,.plan b{font-variant-numeric:tabular-nums}
+.toast button{background:none;color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:900;padding:4px 6px;min-height:32px;margin-left:10px;font-size:15px}
+.toast.act{pointer-events:auto}
+.it.tap{cursor:pointer}
+@media(max-width:760px){
+ nav{position:fixed;top:auto;bottom:0;left:0;right:0;border-bottom:0;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+ nav .wrap{padding:0;gap:0}
+ nav a{flex:1 1 0;flex-direction:column;gap:2px;padding:8px 2px 6px;font-size:12px;font-weight:500;border-bottom:0;min-height:56px;justify-content:center}
+ nav a svg{width:24px;height:24px}
+ nav a.on{color:light-dark(var(--th),color-mix(in srgb,var(--th) 55%,#fff))}
+ nav a.on span{font-weight:700}
+ main.wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(76px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:16px;scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+}
+section[data-tab]{display:none}section[data-tab].on{display:block}

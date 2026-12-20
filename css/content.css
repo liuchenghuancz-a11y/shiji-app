@@ -1,0 +1,36 @@
+/* Headings, grids, food items, chips, market list, week chart, draft editor */
+h2{font-size:clamp(24px,3.4vw,32px);line-height:1.15;margin:0 0 6px}
+h3{font-size:19px;margin:22px 0 10px}
+.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}
+.row>button{flex:0 0 auto}
+label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px;font-weight:500}
+.meal{border-top:2px solid var(--ink);padding:12px 0 4px;margin-top:8px}
+.meal .mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.meal .mh b{font-size:19px}
+.meal .mh span{color:var(--mute);font-size:14px}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.it .n{font-weight:500}
+.it .s{font-size:13px;color:var(--mute)}
+.it .k{font-weight:700;white-space:nowrap}
+.empty{color:var(--mute);padding:10px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-weight:500;min-height:38px;padding:6px 12px;font-size:15px}
+
+.mkc[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+.mki{display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:transparent;color:var(--ink);border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 2px;min-height:52px;font-weight:400}
+.mki:first-child{border-top:0}.mki span{flex:1;min-width:0}.mki b{display:block;font-weight:600;overflow-wrap:anywhere}.mki small{color:var(--mute)}.mki em{font-style:normal;font-weight:700;white-space:nowrap}
+.chip .del{margin-left:6px;color:var(--mute)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:130px;position:relative;margin-top:8px}
+.week .col{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:13px;color:var(--mute);background:none;border-radius:8px;padding:0;min-height:0;font-weight:500}
+.week .col i{width:70%;max-width:44px;background:var(--red);border-radius:6px 6px 2px 2px;display:block;min-height:2px}
+.week .col i.o{background:var(--yolk)}
+.week .col.cur{color:var(--ink);font-weight:700}
+.week .gl{position:absolute;left:0;right:0;border-top:2px dashed var(--mute);pointer-events:none}
+.ed{width:100%;border-collapse:collapse;font-size:15px}
+.ed th{text-align:left;font-size:13px;color:var(--mute);font-weight:500;padding:6px 4px;white-space:nowrap}
+.ed td{padding:4px}
+.ed input{padding:6px 8px;min-height:40px}
+.ed td.num input{width:76px}

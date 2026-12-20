@@ -1,0 +1,34 @@
+/* Hero band, top bar, calorie ring container, lying kitty */
+/* hero band */
+.band{background-color:var(--red);color:#fff}
+.band[data-pat=dots]{background-image:radial-gradient(rgba(255,255,255,.16) 2px,transparent 2.6px);background-size:22px 22px}
+.band[data-pat=stripes]{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.09) 0 14px,transparent 14px 28px)}
+.band[data-pat=glow]{background-image:radial-gradient(circle at 80% 10%,rgba(255,255,255,.28),transparent 55%),linear-gradient(180deg,transparent,rgba(0,0,0,.18))}
+.band[data-pat=paws]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='%23fff' fill-opacity='.13'%3E%3Cellipse cx='18' cy='24' rx='6.5' ry='5.5'/%3E%3Ccircle cx='10.5' cy='15.5' r='2.8'/%3E%3Ccircle cx='15.5' cy='11.5' r='2.8'/%3E%3Ccircle cx='21' cy='11.5' r='2.8'/%3E%3Ccircle cx='26' cy='15.5' r='2.8'/%3E%3Cellipse cx='54' cy='60' rx='6.5' ry='5.5'/%3E%3Ccircle cx='46.5' cy='51.5' r='2.8'/%3E%3Ccircle cx='51.5' cy='47.5' r='2.8'/%3E%3Ccircle cx='57' cy='47.5' r='2.8'/%3E%3Ccircle cx='62' cy='51.5' r='2.8'/%3E%3C/g%3E%3C/svg%3E")}
+.band[data-pat=grid]{background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);background-size:26px 26px}
+.top{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-top:18px}
+.top h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:900;margin:0;letter-spacing:.02em}
+.top .sp{flex:1}
+.hello{min-width:0;flex:1 1 100%;padding-right:104px}.langsel{position:absolute;top:18px;right:0;width:auto;min-height:40px;padding:6px 10px;border-radius:99px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:14px;font-weight:700;color-scheme:dark;z-index:2}.hello h1{overflow-wrap:anywhere}#cheer{margin:6px 0 0;font-size:15px;opacity:.92;cursor:pointer;min-height:22px}
+.dn{display:flex;align-items:center;gap:6px}
+.dn button{background:rgba(255,255,255,.18);color:#fff;min-width:44px;padding:8px}
+.dn input{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.35);width:auto;color-scheme:dark}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;padding:20px 0 30px}
+.ring{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:clamp(34px,6vw,54px) auto 0}
+.lying{position:absolute;left:50%;top:-17%;width:46%;transform:translateX(-50%);background:none;padding:0;min-height:0;border-radius:0;z-index:2;line-height:0}
+.lying svg{width:100%;height:auto;overflow:visible;transform-origin:50% 100%}
+.lying #lcOpen{display:none}.lying.awake #lcOpen{display:inline}.lying.awake #lcShut,.lying.awake .zz{display:none}
+.lying #lcTail{transform-origin:128px 60px;transform-box:view-box}
+.lying.poke svg{animation:hop .7s ease}
+.lying.poke #lcTail{animation:wag .18s 4 alternate ease-in-out}
+.lying.roll svg{animation:roll .9s ease}
+.lying.stretch svg{animation:stretch .9s ease}
+.zz{animation:zz 2.4s ease-in-out infinite}
+@keyframes hop{30%{transform:translateY(-22%) rotate(-4deg)}60%{transform:translateY(0) scaleY(.9)}100%{transform:none}}
+@keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(16deg)}}
+@keyframes roll{40%{transform:rotate(-12deg) translateX(-6%)}70%{transform:rotate(10deg) translateX(6%)}100%{transform:none}}
+@keyframes stretch{40%{transform:scaleX(1.15) scaleY(.88)}100%{transform:none}}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}40%{opacity:1}100%{opacity:0;transform:translate(8px,-14px)}}
+.lbub{position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);background:#fff;color:#1d1a18;font-size:13px;font-weight:700;line-height:1.3;padding:6px 10px;border-radius:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
+.lbub.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.lying svg,.lying #lcTail,.zz{animation:none!important}}
